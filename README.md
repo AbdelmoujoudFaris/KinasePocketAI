@@ -1,5 +1,11 @@
 # KinasePocket AI
 
+<p align="left">
+  <a href="img/omg.jpg" target="_blank">
+    <img src="img/omg.jpg" alt="EnhancoAI graphical abstract" width="600">
+  </a>
+</p>
+---
 **Bridging protein structure, kinase biology, molecular recognition and AI-driven
 drug discovery.**
 
