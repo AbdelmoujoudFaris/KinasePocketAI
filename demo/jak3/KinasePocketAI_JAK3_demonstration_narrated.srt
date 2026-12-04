@@ -1,0 +1,191 @@
+1
+00:00:00,350 --> 00:00:07,378
+KinasePocket AI is a reproducible research platform for protein structural intelligence and kinase drug discovery.
+
+2
+00:00:07,328 --> 00:00:16,101
+Structural bioinformatics, cheminformatics and molecular modelling behind one interface, built on a single rule: every number carries its provenance.
+
+3
+00:00:17,364 --> 00:00:25,925
+Kinase drug discovery depends on knowing which pocket matters, which residues a ligand actually touches, and how much of that is measurement rather than prediction.
+
+4
+00:00:25,875 --> 00:00:28,163
+Most tools blur that line.
+
+5
+00:00:28,163 --> 00:00:30,273
+This platform keeps it.
+
+6
+00:00:31,522 --> 00:00:45,590
+Five external engines run alongside the platform's own analysis: P2Rank for machine-learning pocket prediction, fpocket for independent geometric detection, P.L.I.P. for interaction profiling, AutoDock Vina, and D.S.S.P.
+
+7
+00:00:45,540 --> 00:00:50,174
+This table is the live engine check on the machine that produced this demonstration.
+
+8
+00:00:51,440 --> 00:01:00,991
+The case study is human Janus kinase three, UniProt P fifty-two three three three: a eleven hundred and twenty-four residue protein with four domains.
+
+9
+00:01:00,941 --> 00:01:07,415
+The platform retrieves the AlphaFold model and the curated domain boundaries, then analyses each domain separately.
+
+10
+00:01:07,415 --> 00:01:11,755
+These boundaries are database annotation, not a prediction made here.
+
+11
+00:01:13,014 --> 00:01:17,884
+The FERM domain, residues twenty-four to three hundred and fifty-six.
+
+12
+00:01:17,834 --> 00:01:24,803
+It binds the cytokine receptor's common gamma chain and anchors JAK3 to it, and the kinase is not active without it.
+
+13
+00:01:24,803 --> 00:01:28,978
+Mean pLDDT across the domain is eighty-eight point four.
+
+14
+00:01:30,244 --> 00:01:36,611
+Next, an atypical S.H.2-like domain, three seventy-five to four seventy-five.
+
+15
+00:01:36,561 --> 00:01:45,335
+It has the S.H.2 fold but does not read phosphotyrosine in the canonical way; together with FERM it forms the receptor-binding module.
+
+16
+00:01:45,335 --> 00:01:50,099
+pLDDT ninety-one point six, the most confident region of the model.
+
+17
+00:01:51,362 --> 00:01:57,623
+Then J.H.2, the pseudokinase domain, five twenty-one to seven eighty-one.
+
+18
+00:01:57,573 --> 00:02:04,000
+It has the kinase fold but not the catalytic machinery, and its job is to hold the catalytic domain in check.
+
+19
+00:02:04,000 --> 00:02:09,130
+This is also the domain the platform cannot show you experimentally — more on that shortly.
+
+20
+00:02:10,392 --> 00:02:16,866
+And J.H.1, eight twenty-two to eleven eleven: the catalytic tyrosine kinase domain.
+
+21
+00:02:16,816 --> 00:02:23,537
+This is where ATP binds, where phosphate is transferred, and where every JAK3 inhibitor acts.
+
+22
+00:02:23,537 --> 00:02:26,615
+The rest of this analysis concentrates here.
+
+23
+00:02:27,886 --> 00:02:33,900
+JAK3 carries two kinase folds, and analysing each separately shows why that matters.
+
+24
+00:02:33,850 --> 00:02:38,814
+In J.H.1 all five catalytic motifs are present and canonical.
+
+25
+00:02:38,814 --> 00:02:47,057
+In J.H.2 the catalytic aspartate is substituted, so H.R.D. reads H.K.N., and D.F.G. reads D.L.N.
+
+26
+00:02:47,057 --> 00:02:51,078
+That is what makes J.H.2 a pseudokinase.
+
+27
+00:02:52,340 --> 00:03:02,033
+For the catalytic domain we use a real crystal structure: P.D.B. three L X K, the JAK3 kinase domain at two angstroms with tofacitinib bound.
+
+28
+00:03:01,983 --> 00:03:05,792
+Three independent detectors run over the same coordinates.
+
+29
+00:03:05,792 --> 00:03:10,568
+Pocket one is found by all three, and the deposited ligand occupies it.
+
+30
+00:03:10,568 --> 00:03:14,247
+That agreement, not the rank, is the confidence signal.
+
+31
+00:03:15,498 --> 00:03:24,248
+This is that pocket in three dimensions: the ATP site of the catalytic domain, with tofacitinib buried in the cleft between the N and C lobes.
+
+32
+00:03:25,456 --> 00:03:29,394
+P.L.I.P. then profiles the contacts and finds six.
+
+33
+00:03:29,344 --> 00:03:37,658
+Four are hydrophobic: valine eight thirty-six, leucine nine fifty-six, alanine nine sixty-six, and the D.F.G. aspartate.
+
+34
+00:03:37,658 --> 00:03:46,349
+Two are hydrogen bonds, and the important one reaches leucine nine zero five, the JAK3 hinge, at two point two angstroms.
+
+35
+00:03:46,349 --> 00:03:50,523
+That is the canonical hinge bond kinase inhibitors are designed to make.
+
+36
+00:03:51,782 --> 00:03:56,557
+The same result as a two-dimensional map, the ligand drawn from its own chemistry.
+
+37
+00:03:56,507 --> 00:04:02,333
+Type, residue, distance and angle are measured; only the layout is chosen for legibility.
+
+38
+00:04:03,588 --> 00:04:06,052
+All of this runs from the browser.
+
+39
+00:04:06,002 --> 00:04:09,375
+A structure, a ligand, a preparation mode.
+
+40
+00:04:09,375 --> 00:04:15,212
+The pipeline then executes live, and every stage reports what it did, or why it was skipped.
+
+41
+00:04:16,474 --> 00:04:27,016
+The result page carries its own three-dimensional viewer: the prepared structure, the candidate pockets, and the residues lining the top-ranked one — rotated here by hand, in the browser.
+
+42
+00:04:28,232 --> 00:04:30,861
+And every run is written to disk.
+
+43
+00:04:30,811 --> 00:04:38,960
+Reopening a stored run reads it back from its record rather than recomputing it: the same inputs, the same engine versions, the same caveats.
+
+44
+00:04:40,230 --> 00:04:43,814
+Every panel carries a provenance badge and its caveats.
+
+45
+00:04:43,764 --> 00:04:54,767
+And where JAK3's pseudokinase domain has never been crystallised, in any of the forty-three P.D.B. entries for this protein, the platform says exactly that instead of substituting a model.
+
+46
+00:04:56,020 --> 00:05:04,274
+Five engines, four JAK3 domains, one crystal structure and one predicted model, with every interaction measured rather than asserted.
+
+47
+00:05:04,224 --> 00:05:08,021
+Any number on screen can be traced back to the tool that produced it.
+
+48
+00:05:08,021 --> 00:05:10,073
+KinasePocket AI.

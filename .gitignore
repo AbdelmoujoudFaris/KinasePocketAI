@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments.
+# Deliberately NOT "ENV/" or "env/": this project has a tracked env/ directory,
+# and Windows checkouts match these patterns case-insensitively, which would
+# silently drop it.
+.venv/
+venv/
+
+# Test and lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ------------------------------------------------- Local machine settings
+# kinasepocket.toml pins absolute paths to the engines on one machine and is
+# therefore per-install. kinasepocket.toml.example is the template that IS
+# tracked; copy it and edit.
+kinasepocket.toml
+
+.env
+.env.*
+*.pem
+*.key
+
+# ---------------------------------------------------------- External tools
+# P2Rank alone is ~292 MB. Engines are installed per machine, never vendored.
+tools/p2rank*/
+tools/pw-browsers/
+tools/*.tar.gz
+tools/*.zip
+
+# --------------------------------------------------------- Run output data
+# Every analysis writes a timestamped run record; these are reproducible by
+# re-running the pipeline and must not be committed.
+runs/
+cache/
+scratchpad/
+*_out/
+graphify-out/
+
+# ----------------------------------------------------------- Large media
+# The demonstration video, its narration audio, the rendered rotation frames
+# and the browser recording are build products, not source. They are hundreds
+# of megabytes; the video is distributed on its own, not through the repo.
+*.mp4
+*.mp3
+*.m4a
+*.wav
+*.webm
+*.mov
+*.avi
+demo/*/video/
+demo/**/frames/
+demo/**/work/
+
+# ------------------------------------------------------------------- OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp

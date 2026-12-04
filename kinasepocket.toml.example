@@ -1,0 +1,43 @@
+# Copy to kinasepocket.toml and edit. Environment variables override these:
+#   KPAI_HOME, KPAI_CACHE_DIR, KPAI_RUNS_DIR, KPAI_OFFLINE, KPAI_WSL_DISTRO,
+#   KPAI_ENGINE_<NAME>_RUNNER, KPAI_ENGINE_<NAME>_EXE
+
+# cache_dir = "C:/Users/you/AppData/Local/KinasePocketAI/cache"
+# runs_dir  = "C:/Users/you/AppData/Local/KinasePocketAI/runs"
+
+offline = false
+request_timeout_s = 30.0
+
+# Regions below this pLDDT are reported as unreliable rather than scored.
+min_plddt = 70.0
+
+# The WSL2 distribution that hosts the Linux-only engines.
+wsl_distro = "Ubuntu"
+
+[engines.p2rank]
+# P2Rank is JVM-based and runs natively on Windows. Point `executable` at
+# prank.bat from the P2Rank release, or put it on PATH.
+runner = "native"
+executable = "prank"
+
+[engines.fpocket]
+runner = "wsl"
+executable = "fpocket"
+
+[engines.vina]
+runner = "wsl"
+executable = "vina"
+
+[engines.plip]
+runner = "wsl"
+executable = "plip"
+
+[engines.dssp]
+runner = "wsl"
+executable = "mkdssp"
+
+[engines.gnina]
+# Needs CUDA >= 12 with nvcc, and has no native Windows build. Enable only
+# after verifying the GPU; the official Docker image is the easiest route.
+runner = "disabled"
+image = "gnina/gnina:latest"

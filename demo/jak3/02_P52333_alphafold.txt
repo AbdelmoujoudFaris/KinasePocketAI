@@ -1,0 +1,290 @@
+## Run (a): human JAK3, UniProt P52333, full-length AlphaFold model
+## command: kinasepocket analyse P52333
+## started: 2026-12-03T20:18:13Z   (ONLINE - no --offline)
+==============================================================
+
+
+KinasePocket AI - run 20261203T201813994823-7831324e
+input: P52333  (recognised as uniprot_accession)
+run directory: C:\Users\<user>\AppData\Local\KinasePocketAI\runs\20261203T201813994823-7831324e
+
+Pipeline stages
+  ok   resolve_input: completed: predicted structure from AlphaFold DB (not an experimental observation)
+  ok   parse_structure: completed
+  ok   prepare: completed
+  ok   annotation: completed: UniProt, InterPro
+  ok   motifs: completed
+  --   klifs: skipped: KLIFS is indexed by PDB entry
+  ok   classification: completed
+  ok   kinase_annotation: completed
+  ok   pockets: completed
+  ok   covalent: completed
+
+Structure
+  1 chain(s), 1124 residues, 8801 atoms
+
+Catalytic motifs  [inferred from structural evidence, confidence 24%]
+  scanned: residues 521-781, 1124 residues
+  HRD    HKN at 562-564, key residue N564  (variant: catalytic aspartate substituted - catalysis impaired)
+  DFG    DLN at 776-778, key residue D776  (variant: DFG+2 position substituted)
+  not matched: G-loop, VAIK, APE
+  canonical order: yes, 0/2 canonical
+
+Classification  [inferred from structural evidence, confidence 87%]
+  verdict: pseudokinase_likely
+  class:   pseudokinase
+  - Aggregate support: kinase 2.18, against 0.00, catalytic impairment 0.70 (kinase call requires >= 1.00).
+  - A catalytically required residue is substituted, which is positive evidence of impaired phosphotransfer. This supports a pseudokinase assignment but does not prove catalytic death: some pseudokinases retain activity and some active kinases tolerate substitutions.
+
+Kinase annotation  [computationally predicted]
+  conformation: DFG-unknown / alphaC-unknown
+    DFG: the DFG-Phe ring and/or the alphaC reference residue could not be located in the model, so no distance could be measured
+    aC:  the beta3 lysine and/or alphaC glutamate side chain is missing from the model, so the ion pair could not be measured
+  beta3 lysine: not located
+  alphaC glutamate: not located
+  HRD aspartate: A:ASN564
+  DFG aspartate: A:ASP776
+  gatekeeper: not located
+
+Pockets  [computationally predicted]
+  engines used: kpai-grid, p2rank
+  engines unavailable: fpocket
+  pocket_1: unassigned [single_engine] 61 residues - p2rank #1 (15.89), kpai-grid #4 (546.0)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+  pocket_2: unassigned [single_engine] 28 residues - p2rank #2 (15.42)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+  pocket_3: unassigned [single_engine] 23 residues - p2rank #3 (15.41)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+  pocket_4: unassigned [single_engine] 18 residues - p2rank #4 (10.91)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+  pocket_5: unassigned [single_engine] 19 residues - p2rank #5 (10.57)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+
+Covalent analysis  [computationally predicted]
+  nucleophile_sites_enumerated
+  No ligand SMILES was supplied, so no warhead analysis was possible. Accessible nucleophilic residues are listed for targeting purposes.
+
+Caveats
+     [predicted_structure] Coordinates are a computational prediction, not an experimental observation. Interpret all derived geometry through pLDDT.
+   ! [low_confidence_regions] 135 of 1124 residues have pLDDT < 70. Geometry in those regions is unreliable and pockets found there are likely artefacts.
+   ! [pseudokinase_is_a_prediction] Pseudokinase assignment here rests on sequence evidence. Confirm with activity data before treating it as established.
+   ! [motifs_not_found] Not found: G-loop, VAIK, APE. Absence of a motif is evidence about this pattern search only; it does not by itself establish that the protein is a pseudokinase or catalytically dead.
+   ! [catalytic_residue_substituted] HRD: catalytic aspartate substituted - catalysis impaired (matched 'HKN' at position 562). This is one line of evidence toward catalytic incompetence and must be combined with structural and annotation evidence before any conclusion.
+     [motif_variant] DFG: DFG+2 position substituted (matched 'DLN').
+     [pattern_based_method] Motif assignment is regular-expression pattern matching, not profile alignment. Prefer KLIFS annotation where available.
+   ! [conformation_thresholds_provisional] DFG and alphaC state labels come from distance thresholds that have not yet been benchmarked against KLIFS in this installation. The distances themselves are measurements; the labels are provisional predictions.
+   ! [catalytic_elements_not_located] Not located in this structure: beta3 lysine, alphaC glutamate. This may be a modelling gap rather than a biological absence.
+   ! [conformation_undetermined] At least one conformational state could not be determined and is reported as unknown rather than assumed to be the active state.
+   ! [predicted_structure_conformation] Conformational state was measured on a predicted model. Predicted kinase models are biased toward active-like conformations and should not be used to claim DFG-out.
+     [ranking_is_not_relevance] Pocket rank reflects each detector's ligandability model. It is not evidence that the top pocket is the biologically relevant site.
+   ! [single_engine_only] Only p2rank was available, so no cross-method consensus could be computed. Agreement between an ML predictor and a geometric detector is the platform's main pocket-level confidence signal.
+     [engines_unavailable] Not run because they are not installed: fpocket. Their results are absent, not approximated.
+   ! [no_klifs_subregions] KLIFS pocket subregions were unavailable, so orthosteric and allosteric assignment rests on nothing and is reported as unassigned.
+     [no_covalent_docking] This platform does not perform covalent docking. Nothing here predicts a covalent binding pose or a labelling rate.
+     [burial_is_a_proxy] Burial is a heavy-atom count, not a solvent-accessible surface area. Install FreeSASA for a proper accessibility calculation.
+   ! [reactivity_not_predicted] Accessibility is reported; intrinsic reactivity (thiol pKa, local electrostatics, desolvation) is not computed and must not be inferred from accessibility alone.
+
+Reminder: predictions are not experimental evidence, and docking scores are not binding affinities.
+
+
+exit=0
+## finished: 2026-12-03T20:19:12Z
+
+==============================================================
+## Run (a) continued: the curated domain annotation retrieved in that run
+## The CLI's text view does not print domains, so this reads the run record
+## at C:\Users\<user>\AppData\Local\KinasePocketAI\runs\20261203T201813994823-7831324e
+## (outputs/uniprot.json and outputs/interpro.json). Nothing is recomputed.
+## This is the FERM / SH2 / JH2 / JH1 architecture the demo needs.
+==============================================================
+
+=== UniProt record (provenance: database annotated ) ===
+  accession       : P52333
+  entry_name      : JAK3_HUMAN
+  protein_name    : Tyrosine-protein kinase JAK3
+  organism        : Homo sapiens
+  sequence_length : 1124
+
+=== Domains as curated by UniProt ===
+  Chain                            1-1124  Tyrosine-protein kinase JAK3
+  Domain                          24-356   FERM
+  Domain                         375-475   SH2; atypical
+  Domain                         521-781   Protein kinase 1
+  Domain                         822-1111  Protein kinase 2
+  Region                           1-223   Interaction with cytokine/interferon/growth hormone receptors
+  Active site                    949-949   Proton acceptor
+  Binding site                   828-836   
+  Binding site                   855-855   
+  Modified residue                17-17    Phosphoserine
+  Modified residue               785-785   Phosphotyrosine; by autocatalysis
+  Modified residue               904-904   Phosphotyrosine
+  Modified residue               939-939   Phosphotyrosine
+  Modified residue               980-980   Phosphotyrosine; by autocatalysis
+  Modified residue               981-981   Phosphotyrosine; by autocatalysis
+  Alternative sequence           597-619   in isoform 3
+  Alternative sequence           620-1124  in isoform 3
+  Alternative sequence          1071-1124  in isoform 1
+  Natural variant                 12-12    in dbSNP:rs56061056
+  Natural variant                 40-40    in dbSNP:rs56384680
+  Natural variant                 58-58    in T(-)B(+)NK(-) SCID
+  Natural variant                100-100   in T(-)B(+)NK(-) SCID; dbSNP:rs137852624
+  Natural variant                132-132   in dbSNP:rs3212723
+  Natural variant                151-151   in T(-)B(+)NK(-) SCID; likely benign; dbSNP:rs55778349
+  Natural variant                169-169   in T(-)B(+)NK(-) SCID; dbSNP:rs147181709
+  Natural variant                481-481   in T(-)B(+)NK(-) SCID
+  Natural variant                521-521   in dbSNP:rs55666418
+  Natural variant                527-527   in a gastric adenocarcinoma sample; somatic mutation
+  Natural variant                582-582   in T(-)B(+)NK(-) SCID; dbSNP:rs193922361
+  Natural variant                586-592   in T(-)B(+)NK(-) SCID; lack of phosphorylation in response to cytokine stimulation
+  Natural variant                589-589   in T(-)B(+)NK(-) SCID; dbSNP:rs886039394
+  Natural variant                688-688   in dbSNP:rs35785705
+  Natural variant                722-722   in dbSNP:rs3213409
+  Natural variant                759-759   in T(-)B(+)NK(-) SCID; constitutive phosphorylation
+  Natural variant                910-910   in T(-)B(+)NK(-) SCID
+  Mutagenesis                    785-785   Strong decrease of JAK3 phosphorylation.
+  Mutagenesis                    855-855   More than 90% loss of STAT5a activation.
+  Mutagenesis                    904-904   About 40% loss of STAT5a activation.
+  Mutagenesis                    939-939   About 80% loss of STAT5a activation.
+  Sequence conflict               34-34    in Ref. 1; AAA19626
+  Sequence conflict               45-45    in Ref. 3; AAC50950
+  Sequence conflict              103-103   in Ref. 3; AAC50950
+  Sequence conflict              147-147   in Ref. 8; AAC50542
+  Sequence conflict              187-187   in Ref. 8; AAC50542
+  Sequence conflict              212-212   in Ref. 1; AAA19626 and 3; AAC50950
+  Sequence conflict              222-222   in Ref. 1; AAA19626 and 3; AAC50950
+  Sequence conflict              271-271   in Ref. 3; AAC50950
+  Sequence conflict              287-287   in Ref. 3; AAC50950
+  Sequence conflict              610-610   in Ref. 2; AAC50226
+  Sequence conflict              845-846   in Ref. 1; AAA19626
+  Sequence conflict              895-897   in Ref. 3; AAC50950
+  Sequence conflict              896-897   in Ref. 1; AAA19626
+  Beta strand                    816-818   
+  Helix                          819-821   
+  Beta strand                    822-830   
+  Beta strand                    832-841   
+  Beta strand                    845-847   
+  Beta strand                    849-859   
+  Helix                          862-877   
+  Beta strand                    886-891   
+  Beta strand                    893-896   
+  Beta strand                    898-903   
+  Helix                          910-917   
+  Helix                          918-920   
+  Helix                          923-942   
+  Helix                          952-954   
+  Beta strand                    955-959   
+  Beta strand                    962-965   
+  Helix                          968-970   
+  Beta strand                    979-982   
+  Helix                          991-993   
+  Helix                          996-1001  
+  Beta strand                   1003-1005  
+  Helix                         1006-1021  
+  Turn                          1022-1024  
+  Helix                         1026-1028  
+  Helix                         1030-1037  
+  Beta strand                   1042-1044  
+  Helix                         1046-1055  
+  Helix                         1060-1063  
+  Helix                         1068-1077  
+  Helix                         1082-1084  
+  Helix                         1088-1102  
+
+=== InterPro entries (provenance: database annotated ) ===
+  cd05081        Catalytic (repeat 2) domain of the                817-1099
+  cd10380        Src homology 2 (SH2) domain in the                362-458
+  cd14208        Pseudokinase (repeat 1) domain of                 521-778
+  G3DSA:1.10.510.10 Transferase(Phosphotransferase) do                604-788
+  G3DSA:1.10.510.10 Transferase(Phosphotransferase) do                906-1102
+  G3DSA:2.30.29.30 Pleckstrin-homology domain (PH dom                259-363
+  G3DSA:3.30.200.20 Phosphorylase Kinase; domain 1                    496-602
+  G3DSA:3.30.200.20 Phosphorylase Kinase; domain 1                    810-905
+  G3DSA:3.30.505.10 SH2 domain                                        372-484
+  IPR000299      FERM domain                                       24-356
+  IPR000719      Protein kinase domain                             521-781
+  IPR000719      Protein kinase domain                             822-1111
+  IPR000980      SH2 domain                                        373-477
+  IPR001245      Serine-threonine/tyrosine-protein                 521-777
+  IPR001245      Serine-threonine/tyrosine-protein                 823-1094
+  IPR008266      Tyrosine-protein kinase, active si                945-957
+  IPR011009      Protein kinase-like domain superfa                508-788
+  IPR011009      Protein kinase-like domain superfa                820-1097
+  IPR011993      PH-like domain superfamily                        259-363
+  IPR016251      Tyrosine-protein kinase, non-recep                20-1101
+  IPR017441      Protein kinase, ATP binding site                  828-855
+  IPR019749      Band 4.1 domain                                   20-254
+  IPR020635      Tyrosine-protein kinase, catalytic                521-777
+  IPR020635      Tyrosine-protein kinase, catalytic                822-1095
+  IPR020775      Tyrosine-protein kinase, non-recep                142-158
+  IPR020775      Tyrosine-protein kinase, non-recep                251-261
+  IPR020775      Tyrosine-protein kinase, non-recep                461-473
+  IPR020775      Tyrosine-protein kinase, non-recep                698-707
+  IPR036860      SH2 domain superfamily                            372-538
+  IPR041046      JAK, FERM F2 lobe domain                          126-245
+  IPR041155      FERM F1 lobe ubiquitin-like domain                39-114
+  IPR041381      JAK1-3/TYK2, pleckstrin homology-l                287-357
+  IPR051286      Janus Kinase (JAK)                                11-1101
+  PF07714        Protein tyrosine and serine/threon                521-777
+  PF07714        Protein tyrosine and serine/threon                823-1094
+  PF17887        Jak1 pleckstrin homology-like doma                287-357
+  PF18377        FERM F2 acyl-CoA binding protein-l                126-245
+  PF18379        FERM F1 ubiquitin-like domain                     39-114
+  PF21990        SH2 domain                                        375-477
+  PIRSF000636    Tyrosine-protein kinase, Jak/Tyk2                 20-1101
+  PR00109        TYRKINASE                                         902-915
+  PR00109        TYRKINASE                                         939-957
+  PR00109        TYRKINASE                                         989-999
+  PR00109        TYRKINASE                                         1008-1030
+  PR01823        JANUSKINASE                                       341-365
+  PR01823        JANUSKINASE                                       665-689
+  PR01823        JANUSKINASE                                       892-918
+  PR01826        JANUSKINASE3                                      142-158
+  PR01826        JANUSKINASE3                                      251-261
+  PR01826        JANUSKINASE3                                      461-473
+  PR01826        JANUSKINASE3                                      698-707
+  PS00107        Protein kinases ATP-binding region                828-855
+  PS00109        Tyrosine protein kinases specific                 945-957
+  PS50011        Protein kinase domain profile                     521-781
+  PS50011        Protein kinase domain profile                     822-1111
+  PS50057        FERM domain profile                               24-356
+  PTHR45807      Janus Kinase (JAK)                                11-1101
+  SM00219        Tyrosine kinase, catalytic domain                 521-777
+  SM00219        Tyrosine kinase, catalytic domain                 822-1095
+  SM00252        Src homology 2 domains                            373-463
+  SM00295        Band 4.1 homologues                               20-254
+  SSF50729       PH domain-like                                    268-362
+  SSF55550       SH2 domain                                        374-477
+  SSF55550       SH2 domain                                        514-538
+  SSF56112       Protein kinase-like (PK-like)                     508-788
+  SSF56112       Protein kinase-like (PK-like)                     820-1097
+
+=== Raw keys available, for anything not printed above ===
+uniprot : ['accession', 'ec_numbers', 'entry_name', 'families', 'features', 'gene_names', 'is_reviewed', 'keywords', 'organism', 'pdb_ids', 'protein_name', 'sequence', 'sequence_length']
+interpro: ['entries']
+
+==============================================================
+## Reading of run (a)'s classification, for the record
+==============================================================
+Run (a) returned verdict "pseudokinase_likely" for full-length JAK3. That is not
+a wrong number, and it is worth understanding before it goes in a video.
+
+The motif scan reports its own window: "scanned: residues 521-781". UniProt
+curates 521-781 as "Protein kinase 1" and CDD calls the same span cd14208
+"Pseudokinase (repeat 1) domain" - this is JH2, the pseudokinase domain. So the
+scan landed on JH2 and correctly found JH2's degenerate motifs:
+  HRD -> HKN at 562-564  (catalytic aspartate substituted)
+  DFG -> DLN at 776-778
+JAK3's JH2 genuinely is a pseudokinase, so "catalytic aspartate substituted" is
+a true statement about the domain that was scanned.
+
+What the verdict does not do is distinguish the two kinase domains of a JAK: the
+catalytically competent JH1 at 822-1111 was not the domain scanned, so the
+"pseudokinase_likely" label is attached to the whole protein. The platform does
+flag the ambiguity rather than hide it - the caveat
+"pseudokinase_is_a_prediction" is emitted, and the run says the assignment rests
+on sequence evidence.
+
+For the demo this is the honest framing: full-length JAK3 -> the platform finds
+the pseudokinase domain; the JH1 kinase domain runs (b) and (d) -> verdict
+"kinase_catalytically_competent" with all five motifs and 5/5 canonical order.
+The two results together are the JAK architecture, not a contradiction.

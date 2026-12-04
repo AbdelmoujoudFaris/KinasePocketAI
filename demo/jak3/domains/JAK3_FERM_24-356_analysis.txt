@@ -1,0 +1,73 @@
+## Domain run: JAK3_FERM_24-356
+## source: AlphaFold model of UniProt P52333, residues as curated by UniProt
+## command: kinasepocket analyse demo/jak3/domains/JAK3_FERM_24-356.pdb --file
+## started: 2026-12-03T20:57:44Z
+==========================================================
+
+
+KinasePocket AI - run 20261203T205744567988-1334afe3
+input: demo/jak3/domains/JAK3_FERM_24-356.pdb  (recognised as pdb_file)
+run directory: C:\Users\<user>\Desktop\KinasePocketAI\runs\20261203T205744567988-1334afe3
+
+Pipeline stages
+  ok   resolve_input: completed: local file parsed as pdb_file
+  ok   parse_structure: completed
+  ok   prepare: completed
+  --   annotation: skipped: no UniProt accession available for this input, so curated annotation and domain assignment are unavailable
+  ok   motifs: completed
+  --   klifs: skipped: KLIFS is indexed by PDB entry
+  ok   classification: completed
+  --   kinase_annotation: skipped: the protein was not established to be a kinase (verdict: abstain)
+  ok   pockets: completed
+  ok   interactions: completed: PLIP found no ligand to profile
+  ok   covalent: completed
+
+Structure
+  1 chain(s), 333 residues, 2588 atoms
+
+Catalytic motifs  [inferred from structural evidence, confidence 24%]
+  scanned: whole sequence (no domain window), 333 residues
+  G-loop GDGGIA at 252-257  (variant: final glycine replaced (GxGxxA/S))
+  VAIK   ISIK at 278-281, key residue K281  (variant: degenerate beta3 motif, lysine present)
+  not matched: HRD, DFG, APE
+  canonical order: yes, 0/2 canonical
+
+Classification  [inferred from structural evidence]
+  verdict: abstain
+  class:   unknown
+  - Aggregate support: kinase 0.30, against 0.00, catalytic impairment 0.00 (kinase call requires >= 1.00).
+  - Kinase support is below the threshold and there is no positive evidence against a kinase domain, so the question is left open.
+
+Pockets  [computationally predicted]
+  engines used: fpocket, kpai-grid, p2rank
+  pocket_1: unassigned [multi_engine] 68 residues - p2rank #1 (10.91), fpocket #1 (0.297), kpai-grid #1 (556.0), fpocket #3 (0.088)
+      no kinase annotation available, so the pocket cannot be placed relative to the ATP site
+  pocket_2: unassigned [multi_engine] 12 residues - p2rank #2 (2.54), fpocket #29 (-0.06)
+      no kinase annotation available, so the pocket cannot be placed relative to the ATP site
+  pocket_3: unassigned [multi_engine] 17 residues - p2rank #3 (2.0), fpocket #17 (-0.015)
+      no kinase annotation available, so the pocket cannot be placed relative to the ATP site
+  pocket_4: unassigned [multi_engine] 10 residues - p2rank #4 (0.67), fpocket #4 (0.079)
+      no kinase annotation available, so the pocket cannot be placed relative to the ATP site
+  pocket_5: unassigned [single_engine] 10 residues - fpocket #2 (0.142)
+      no kinase annotation available, so the pocket cannot be placed relative to the ATP site
+
+Covalent analysis  [computationally predicted]
+  nucleophile_sites_enumerated
+  No ligand SMILES was supplied, so no warhead analysis was possible. Accessible nucleophilic residues are listed for targeting purposes.
+
+Caveats
+   ! [no_accession] Without a UniProt accession, domain annotation falls back to motif patterns only. Supply an accession for a defensible classification.
+   ! [no_ligand_in_prepared_structure] Interaction profiling needs a ligand in the prepared coordinates. This structure has none, or preparation removed it; name one with --ligand to keep it.
+     [abstained] Insufficient evidence to classify kinase identity. Supply a UniProt accession or a KLIFS-annotated structure for a defensible call.
+   ! [motifs_not_found] Not found: HRD, DFG, APE. Absence of a motif is evidence about this pattern search only; it does not by itself establish that the protein is a pseudokinase or catalytically dead.
+     [motif_variant] G-loop: final glycine replaced (GxGxxA/S) (matched 'GDGGIA').
+     [motif_variant] VAIK: degenerate beta3 motif, lysine present (matched 'ISIK').
+     [pattern_based_method] Motif assignment is regular-expression pattern matching, not profile alignment. Prefer KLIFS annotation where available.
+     [ranking_is_not_relevance] Pocket rank reflects each detector's ligandability model. It is not evidence that the top pocket is the biologically relevant site.
+     [no_kinase_context] No kinase annotation was supplied, so pockets could not be classified as orthosteric or allosteric.
+     [no_covalent_docking] This platform does not perform covalent docking. Nothing here predicts a covalent binding pose or a labelling rate.
+     [burial_is_a_proxy] Burial is a heavy-atom count, not a solvent-accessible surface area. Install FreeSASA for a proper accessibility calculation.
+   ! [reactivity_not_predicted] Accessibility is reported; intrinsic reactivity (thiol pKa, local electrostatics, desolvation) is not computed and must not be inferred from accessibility alone.
+
+Reminder: predictions are not experimental evidence, and docking scores are not binding affinities.
+

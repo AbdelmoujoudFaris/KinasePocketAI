@@ -1,0 +1,167 @@
+## Run (c): a JAK3 pseudokinase (JH2) structure
+## RESULT: no such entry exists in the PDB. No analysis run was performed, and
+## nothing was substituted for one. The evidence is below, reproducible.
+## checked: 2026-12-03T20:25:23Z
+## script: scratchpad/jh2.py, copied at the end of this file
+==============================================================
+
+## JAK3 domain boundaries used below, from the UniProt record the platform
+## itself retrieved in run (a):
+##   FERM              24-356
+##   SH2 (atypical)   375-475
+##   JH2 pseudokinase 521-781   <-- the domain sought
+##   JH1 kinase       822-1111
+
+total_count reported by RCSB: 43
+
+  1YVJ 3LXK 3LXL 3PJC 3ZC6 3ZEP 4HVD 4HVG 4HVH 4HVI 4I6Q
+  4QPS 4QT1 4RIO 4V0G 4Z16 5LWM 5LWN 5TOZ 5TTS 5TTU 5TTV
+  5VO6 5W86 5WFJ 6AAK 6DA4 6DB3 6DB4 6DUD 6GL9 6GLA 6GLB
+  6HZV 6NY4 7APF 7APG 7C3N 7Q6H 7UYV 8EXM 8RPN 9R5Z
+
+entry  res/A  P52333 span(s) covered JH2?    human  title
+---------------------------------------------------------
+1YVJ    2.55  814-1103               no      yes    Crystal structure of the Jak3 kinase domain in complex wit
+3LXK    2.00  806-1124               no      yes    Structural and Thermodynamic Characterization of the TYK2 
+3LXL    1.74  806-1124               no      yes    Structural and Thermodynamic Characterization of the TYK2 
+3PJC    2.20  812-1124               no      yes    Crystal structure of JAK3 complexed with a potent ATP site
+3ZC6    2.42  813-1100               no      NO     Crystal structure of JAK3 kinase domain in complex with an
+3ZEP    2.35  813-1100               no      NO     Crystal Structure of JAK3 Kinase Domain in Complex with a 
+4HVD    1.85  811-1124               no      yes    JAK3 kinase domain in complex with 2-Cyclopropyl-5H-pyrrol
+4HVG    2.75  811-1124               no      yes    JAK3 kinase domain in complex with 2-Cyclopropyl-5H-pyrrol
+4HVH    2.30  811-1124               no      yes    JAK3 kinase domain in complex with 2-Cyclopropyl-5H-pyrrol
+4HVI    2.40  811-1124               no      yes    JAK3 kinase domain in complex with 2-Cyclopropyl-5H-pyrrol
+4I6Q    1.85  811-1124               no      yes    JAK3 kinase domain in complex with 2-Phenoxy-5H-pyrrolo[2,
+4QPS    1.80  811-1103               no      yes    Crystal structure of Jak3 complexed to N-[3-(6-Phenylamino
+4QT1    2.40  811-1124               no      yes    JAK3 kinase domain in complex with 1-[(3S)-1-isobutylsulfo
+4RIO    2.69  810-1100               no      yes    Crystal structure of JAK3 kinase domain in complex with a 
+4V0G    3.00  816-1098               no      NO     JAK3 in complex with a covalent EGFR inhibitor
+4Z16    2.90  811-1124               no      yes    Crystal Structure of the Jak3 Kinase Domain Covalently Bou
+5LWM    1.55  812-1103               no      yes    Crystal structure of JAK3 in complex with Compound 4 (FM38
+5LWN    1.60  812-1103               no      yes    Crystal structure of JAK3 in complex with Compound 5 (FM40
+5TOZ    1.98  812-1124               no      yes    JAK3 with covalent inhibitor PF-06651600
+5TTS    2.34  812-1124               no      yes    Jak3 with covalent inhibitor 4
+5TTU    1.72  812-1124               no      yes    Jak3 with covalent inhibitor 7
+5TTV    1.93  812-1124               no      yes    Jak3 with covalent inhibitor 6
+5VO6    2.65  812-1100               no      yes    CRYSTAL STRUCTURE OF JAK3 KINASE DOMAIN IN COMPLEX WITH A 
+5W86    2.61  814-1100               no      yes    CRYSTAL STRUCTURE OF JAK3 KINASE DOMAIN WITH A 4,6-DIAMINO
+5WFJ    2.48  810-1100               no      yes    THE JAK3 KINASE DOMAIN IN COMPLEX WITH A COVALENT INHIBITO
+6AAK    2.67  814-1100               no      yes    Crystal structure of JAK3 in complex with peficitinib
+6DA4    2.90  812-1124               no      yes    JAK3 with Cyanamide CP10
+6DB3    1.97  812-1124               no      yes    JAK3 with Cyanamide CP23
+6DB4    1.66  812-1124               no      yes    JAK3 with Cyanamide CP34
+6DUD    1.66  812-1124               no      yes    JAK3 with cyanamide CP12
+6GL9    1.70  812-1103               no      yes    Crystal structure of JAK3 in complex with Compound 10 (FM4
+6GLA    1.92  812-1103               no      yes    Crystal structure of JAK3 in complex with Compound 11 (FM4
+6GLB    2.00  812-1103               no      yes    Crystal structure of JAK3 in complex with Compound 20 (FM4
+6HZV    2.46  815-1099               no      yes    HUMAN JAK3 IN COMPLEX WITH LASW959 PROTEIN IN COMPLEX WITH
+6NY4    2.33  810-1100               no      yes    Crystal structure of JAK3 kinase domain in complex with a 
+7APF    1.95  812-1103               no      yes    Crystal structure of JAK3 in complex with FM601 (compound 
+7APG    2.40  812-1103               no      yes    Crystal structure of JAK3 in complex with FM587 (compound 
+7C3N    1.98  812-1124               no      yes    Crystal structure of JAK3 in complex with Delgocitinib
+7Q6H    1.75  806-1124               no      yes    HUMAN JAK3 KINASE DOMAIN WITH 1-(4-((2-((1-methyl-1H-pyraz
+7UYV    2.15  810-1100               no      yes    Crystal structure of JAK3 kinase domain in complex with co
+8EXM    2.35  973-988                no      yes    Crystal structure of PTP1B D181A/Q262A phosphatase domain 
+8RPN    2.72  816-1111               no      yes    hJAK3 in complex with LAW931 inhibitor
+9R5Z    1.80  812-1103               no      yes    Crystal structure of JAK3 with GCL258
+
+entries overlapping JH2 (521-781): NONE
+lowest P52333 residue covered by any entry: 806
+
+==============================================================
+## Conclusion
+==============================================================
+Of the 43 PDB entries that reference human JAK3 (P52333), not one covers any
+part of the JH2 pseudokinase domain. The lowest P52333 residue present in any
+deposited structure is 806 - sixteen residues past the end of JH2 and inside the
+JH1 kinase domain. 42 of the 43 are JH1 kinase-domain constructs. The one
+outlier, 8EXM, covers 973-988: a 16-residue JAK3 activation-loop phosphopeptide
+bound to PTP1B, not a JAK3 domain.
+
+Step 3(c) of the brief therefore cannot be run on a real JAK3 JH2 structure,
+because no real JAK3 JH2 structure has been deposited.
+
+Options deliberately NOT taken, each of which would have produced a fabricated
+result:
+  - running a JAK1, JAK2 or TYK2 JH2 structure and presenting it as JAK3
+  - cutting residues 521-781 out of the AlphaFold model and treating the result
+    as experimental
+  - reporting run (a)'s JH2 motif hits as though they came from a crystal
+
+What does exist, and is already in the record, is run (a). The AlphaFold
+full-length model covers 521-781, and the motif scan in that run reads JH2
+directly:
+    HRD -> HKN at 562-564   (catalytic aspartate substituted)
+    DFG -> DLN at 776-778   (DFG+2 substituted)
+That is a prediction derived from a predicted model, and run (a) labels it as
+exactly that, with the caveats pseudokinase_is_a_prediction and
+predicted_structure attached. It is the only JH2 result this platform can
+honestly produce today.
+
+For the video, the line to use is: "JAK3's pseudokinase domain has never been
+crystallised, so the platform says so and falls back to the AlphaFold model,
+clearly labelled as a prediction" - not a silent substitution.
+
+==============================================================
+## the script that produced the table above
+==============================================================
+"""Evidence for run (c): no PDB entry covers the JAK3 JH2 pseudokinase domain."""
+import json, urllib.request
+
+def post(url, payload):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(req))
+
+search = post("https://search.rcsb.org/rcsbsearch/v2/query", {
+    "query": {"type": "terminal", "service": "text", "parameters": {
+        "attribute": "rcsb_polymer_entity_container_identifiers."
+                     "reference_sequence_identifiers.database_accession",
+        "operator": "exact_match", "value": "P52333"}},
+    "return_type": "entry",
+    "request_options": {"return_all_hits": True}})
+ids = [r["identifier"] for r in search["result_set"]]
+print("total_count reported by RCSB:", search["total_count"])
+print()
+for i in range(0, len(ids), 11):
+    print("  " + " ".join(ids[i:i+11]))
+
+q = """query($ids:[String!]!){entries(entry_ids:$ids){rcsb_id
+ struct{title} rcsb_entry_info{resolution_combined experimental_method}
+ polymer_entities{rcsb_entity_source_organism{scientific_name}
+  rcsb_polymer_entity_align{reference_database_accession
+   aligned_regions{ref_beg_seq_id length}}}}}"""
+data = post("https://data.rcsb.org/graphql", {"query": q, "variables": {"ids": ids}})
+
+JH2 = (521, 781)
+rows = []
+for e in data["data"]["entries"]:
+    spans, orgs = [], set()
+    for p in e["polymer_entities"]:
+        for o in p.get("rcsb_entity_source_organism") or []:
+            orgs.add(o["scientific_name"])
+        for a in p.get("rcsb_polymer_entity_align") or []:
+            if a["reference_database_accession"] == "P52333":
+                for r in a["aligned_regions"]:
+                    b = r["ref_beg_seq_id"]; spans.append((b, b + r["length"] - 1))
+    spans = sorted(set(spans))
+    overlap = any(s <= JH2[1] and en >= JH2[0] for s, en in spans)
+    res = e["rcsb_entry_info"]["resolution_combined"]
+    rows.append((e["rcsb_id"], res[0] if res else None, spans, overlap,
+                 "Homo sapiens" in orgs, e["struct"]["title"]))
+
+print()
+hdr = "{:6s} {:>5s}  {:22s} {:7s} {:6s} {}".format(
+    "entry", "res/A", "P52333 span(s) covered", "JH2?", "human", "title")
+print(hdr); print("-" * len(hdr))
+for rid, res, spans, ov, human, title in sorted(rows):
+    print("{:6s} {:>5s}  {:22s} {:7s} {:6s} {}".format(
+        rid, "-" if res is None else "{:.2f}".format(res),
+        ", ".join(f"{a}-{b}" for a, b in spans) or "none",
+        "YES" if ov else "no", "yes" if human else "NO", title[:58]))
+
+print()
+print("entries overlapping JH2 (521-781):",
+      [r[0] for r in rows if r[3]] or "NONE")
+print("lowest P52333 residue covered by any entry:",
+      min(b for r in rows for b, _ in r[2]))

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>KinasePocket AI molecular renderer</title>
+<script src="../assets/3Dmol-min.js"></script>
+<style>
+  html, body { margin:0; padding:0; background:#0d1117; overflow:hidden; }
+  #view { position:relative; width:100vw; height:100vh; }
+  #overlay { position:absolute; inset:0; pointer-events:none; font-family:
+    "Segoe UI", Inter, system-ui, sans-serif; color:#e6edf3; }
+  #title { position:absolute; left:34px; top:28px; font-size:30px; font-weight:650;
+    letter-spacing:.2px; text-shadow:0 2px 14px rgba(0,0,0,.85); }
+  #subtitle { position:absolute; left:34px; top:70px; font-size:17px; opacity:.82;
+    text-shadow:0 2px 12px rgba(0,0,0,.85); max-width:62%; line-height:1.45; }
+  #legend { position:absolute; left:34px; bottom:30px; font-size:16px; line-height:1.95; }
+  .sw { display:inline-block; width:15px; height:15px; border-radius:3px;
+    margin-right:10px; vertical-align:-2px; box-shadow:0 0 0 1px rgba(255,255,255,.22); }
+  #credit { position:absolute; right:30px; bottom:26px; font-size:13px; opacity:.6;
+    text-align:right; line-height:1.6; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="overlay">
+  <div id="title"></div>
+  <div id="subtitle"></div>
+  <div id="legend"></div>
+  <div id="credit"></div>
+</div>
+<script>
+window.renderReady = false;
+let viewer = null;
+
+function applyScene(spec, pdbText) {
+  const el = document.getElementById("view");
+  viewer = $3Dmol.createViewer(el, { backgroundColor: spec.background || "#0d1117" });
+  viewer.addModel(pdbText, spec.format || "pdb");
+
+  // Base representation
+  if (spec.base === "hidden") {
+    viewer.setStyle({}, {});
+  } else {
+    viewer.setStyle({}, { cartoon: { color: spec.baseColor || "#8b949e",
+                                     opacity: spec.baseOpacity == null ? 1 : spec.baseOpacity } });
+  }
+
+  (spec.regions || []).forEach(r => {
+    const sel = { resi: r.start + "-" + r.end };
+    if (r.chain) sel.chain = r.chain;
+    viewer.setStyle(sel, { cartoon: { color: r.color,
+                                      opacity: r.opacity == null ? 1 : r.opacity } });
+    if (r.surface) {
+      viewer.addSurface($3Dmol.SurfaceType.VDW,
+        { opacity: r.surfaceOpacity == null ? 0.62 : r.surfaceOpacity, color: r.color }, sel);
+    }
+  });
+
+  (spec.sticks || []).forEach(s => {
+    const sel = s.select;
+    viewer.setStyle(sel, Object.assign({},
+      s.keepCartoon ? { cartoon: { color: s.cartoonColor || "#8b949e" } } : {},
+      { stick: { radius: s.radius || 0.19, colorscheme: s.colorscheme || "default" } }));
+  });
+
+  (spec.spheres || []).forEach(s => {
+    viewer.setStyle(s.select, { sphere: { scale: s.scale || 0.32,
+                                          colorscheme: s.colorscheme || "default" } });
+  });
+
+  (spec.surfaces || []).forEach(s => {
+    viewer.addSurface($3Dmol.SurfaceType.VDW,
+      { opacity: s.opacity == null ? 0.7 : s.opacity, color: s.color }, s.select);
+  });
+
+  // Dashed interaction lines, each drawn between two explicit coordinates.
+  (spec.lines || []).forEach(l => {
+    viewer.addLine({ start: l.start, end: l.end, dashed: true,
+                     color: l.color || "#4da3ff", linewidth: l.width || 3 });
+    if (l.label) {
+      viewer.addLabel(l.label, {
+        position: { x: (l.start.x + l.end.x) / 2,
+                    y: (l.start.y + l.end.y) / 2,
+                    z: (l.start.z + l.end.z) / 2 },
+        fontSize: l.fontSize || 13, fontColor: l.color || "#4da3ff",
+        backgroundColor: "#0d1117", backgroundOpacity: 0.72,
+        borderThickness: 0, inFront: true });
+    }
+  });
+
+  (spec.labels || []).forEach(t => {
+    viewer.addLabel(t.text, Object.assign({
+      fontSize: t.fontSize || 15, fontColor: t.color || "#e6edf3",
+      backgroundColor: "#0d1117", backgroundOpacity: 0.7,
+      borderThickness: 0, inFront: true
+    }, t.position ? { position: t.position } : {}),
+      t.select ? t.select : undefined);
+  });
+
+  document.getElementById("title").textContent = spec.title || "";
+  document.getElementById("subtitle").textContent = spec.subtitle || "";
+  document.getElementById("credit").innerHTML = (spec.credit || []).join("<br>");
+  document.getElementById("legend").innerHTML = (spec.legend || [])
+    .map(l => `<div><span class="sw" style="background:${l.color}"></span>${l.text}</div>`)
+    .join("");
+
+  if (spec.zoomTo) { viewer.zoomTo(spec.zoomTo); } else { viewer.zoomTo(); }
+  if (spec.zoom) viewer.zoom(spec.zoom);
+  if (spec.rotate) {
+    (spec.rotate.x ? viewer.rotate(spec.rotate.x, "x") : null);
+    (spec.rotate.y ? viewer.rotate(spec.rotate.y, "y") : null);
+    (spec.rotate.z ? viewer.rotate(spec.rotate.z, "z") : null);
+  }
+  viewer.render();
+  window.renderReady = true;
+}
+
+// Called by Playwright
+window.loadScene = function (spec, pdbText) { applyScene(spec, pdbText); };
+window.spinBy = function (deg, axis) { viewer.rotate(deg, axis || "y"); viewer.render(); };
+window.zoomBy = function (f) { viewer.zoom(f); viewer.render(); };
+window.translateBy = function (x, y) { viewer.translate(x, y); viewer.render(); };
+</script>
+</body>
+</html>

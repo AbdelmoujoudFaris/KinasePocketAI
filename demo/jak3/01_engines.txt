@@ -1,0 +1,53 @@
+## kinasepocket engines - with kinasepocket.toml, 2026-12-03T21:32:12Z
+engine     runner    available  version / licence
+------------------------------------------------------------------------
+p2rank     native    yes        2.5.1
+fpocket    wsl       yes        4.0
+vina       wsl       yes        1.2.7
+plip       wsl       yes        3.0.1
+
+## Supporting tools in the same WSL environment (no engine adapter exists for these)
+mkdssp version 4.4.11
+Open Babel 3.2.1 -- Jul 11 2026 -- 19:56:28
+
+## Java (pre-existing on this host; nothing was installed or changed)
+openjdk version "21.0.12.1" 2026-08-18 LTS
+
+## P2Rank install record
+- Source: https://github.com/rdk/p2rank/releases/download/2.5.1/p2rank_2.5.1.tar.gz (official release, 2.5.1, non-prerelease)
+- Size: 275625956 bytes
+- sha256: d243f2d9036ac053fefb9407b5fe1c85f4fe077c519fd975ac585e995feab274
+- Unpacked to: C:\Users\<user>\Desktop\KinasePocketAI\tools\p2rank_2.5.1 (project-local)
+- Java: ran on the JDK already pointed at by JAVA_HOME on this host,
+  C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot. No PATH, no
+  JAVA_HOME and no other system setting was changed; no wrapper was needed.
+- Self-reported version through the platform's adapter: 2.5.1
+
+## Engines NOT available on this host, and why
+- gnina : distributed as a container image; no Docker daemon is running on this
+  host. Configured runner=disabled. Not installed, nothing substituted for it.
+- dssp  : mkdssp 4.4.11 IS installed in the WSL environment (above), but the
+  platform has no DSSP engine adapter, so it cannot be called from any
+  pipeline stage.
+- vina  : installed and version-probed, but no analysis stage invokes it --
+  there is no docking stage. No value in this case study came from Vina.
+
+## Earlier state of this file (superseded, kept for the record)
+An earlier run of this command, before the Linux-side installation, reported
+fpocket, vina and plip as runner=disabled / not installed. They were then
+installed into a per-user conda environment inside the WSL user's home
+directory (no sudo, nothing system-wide). The table at the top of this file is
+the current, live output.
+
+## A false positive that was found and fixed along the way
+With the shipped runner=wsl defaults and the engines absent, 'kinasepocket
+engines' reported fpocket, vina and plip as AVAILABLE, with the version string
+  '/bin/bash: line 1: fpocket: command not found'.
+Engine.version() in src/kinasepocket/engines/base.py treated any non-empty
+stdout+stderr as a version, and is_available() only asked whether version()
+was not None, so a shell 'command not found' (exit 127) passed as an installed
+engine. The failure then surfaced later as EngineExecutionError exit code 127.
+
+This was a real defect in availability detection and it has since been fixed:
+version() now treats exit codes 126/127/9009 and command-not-found text as
+"not installed". See demo/jak3/LIMITATIONS.md section 8.

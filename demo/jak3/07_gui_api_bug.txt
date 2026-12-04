@@ -1,0 +1,87 @@
+## GUI / API diagnostics: POST /api/analyse always fails with HTTP 422
+## checked: 2026-12-03T20:27:21Z
+## fastapi 0.165.1, pydantic 2.14.4, python 3.12
+==============================================================
+
+## What the browser showed
+Typing P52333 into the GUI and pressing Analyse renders:
+    Analysis failed
+    [object Object]
+    The platform reports failures rather than returning a partial result
+    that looks complete.
+(screenshot: shots/02_gui_analyse_fails_422.jpg)
+
+## What the server logged
+    INFO: 127.0.0.1:52463 - "POST /api/analyse HTTP/1.1" 422 Unprocessable Entity
+
+## Reproduced with curl, no browser involved
+$ curl -s -X POST http://127.0.0.1:8010/api/analyse \
+      -H "Content-Type: application/json" -d "{\"input\":\"P52333\"}"
+{"detail":[{"type":"missing","loc":["query","body"],"msg":"Field required","input":null}]}
+
+## Root cause, confirmed in-process
+==============================================================
+C:\Users\<user>\Desktop\KinasePocketAI\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+POST /api/analyse -> 422
+{
+ "detail": [
+  {
+   "type": "missing",
+   "loc": [
+    "query",
+    "body"
+   ],
+   "msg": "Field required",
+   "input": null
+  }
+ ]
+}
+
+app.openapi() FAILED, which is itself the diagnosis:
+    PydanticUserError
+    `TypeAdapter[typing.Annotated[ForwardRef('AnalyseBody'), FieldInfo(annotation=NoneType, required=True, alias='body', alias_priority=2)]]` is not fully defined; you should define `typing.Annotated[ForwardRef('AnalyseBody'), FieldInfo(annotation=NoneType, required=True, alias='body', alias_priority=2)]` and all referenced types, then call `.rebuild()` on the instance.
+openapi parameters : null
+openapi requestBody: null
+
+endpoint            : create_app.<locals>.analyse
+raw __annotations__ : {'body': 'AnalyseBody', 'return': 'Any'}
+module globals have AnalyseBody?  False
+get_type_hints FAILED: NameError name 'AnalyseBody' is not defined
+
+==============================================================
+## Diagnosis
+
+src/kinasepocket/api/app.py line 19 has `from __future__ import annotations`,
+so every annotation in that module becomes a string at runtime. The request
+model AnalyseBody is defined INSIDE create_app() (line ~60), i.e. in a function
+local scope. FastAPI and pydantic resolve the forward reference "AnalyseBody"
+against the MODULE globals, where it does not exist.
+
+Pydantic therefore never builds a validator for the body parameter:
+
+    PydanticUserError: `TypeAdapter[typing.Annotated[ForwardRef('AnalyseBody'),
+    FieldInfo(..., alias='body', ...)]]` is not fully defined
+
+and FastAPI falls back to treating `body` as a QUERY parameter, which is why the
+422 says:
+
+    {"detail":[{"type":"missing","loc":["query","body"],
+                "msg":"Field required","input":null}]}
+
+Consequences:
+  - POST /api/analyse can never succeed, with any payload.
+  - The GUI's Analyse button is therefore non-functional end to end.
+  - GET /api/health, /api/runs and /api/runs/{id} are unaffected; they take no
+    body, so the GUI's "Past runs" view works correctly.
+  - app.openapi() also raises, so /docs and /openapi.json are broken too.
+
+Why the test suite is green: tests/test_pipeline.py exercises /api/health only
+(test_api_health_reports_integrity_rules). No test posts to /api/analyse.
+
+The GUI's "Analysis failed [object Object]" is a second, smaller bug: web/index.html
+line 443 interpolates `data.detail` directly, but FastAPI's 422 detail is an
+array of objects, so it stringifies to "[object Object]" and hides the real
+message.
+
+No source file was edited. Both are reported, not patched.

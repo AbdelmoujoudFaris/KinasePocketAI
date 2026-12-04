@@ -1,0 +1,24 @@
+# WSL2 (Ubuntu) environment: the Linux-only compiled engines.
+#
+# After creating this, install the engines themselves:
+#   conda activate kinasepocket-wsl
+#   pip install vina meeko                 # AutoDock Vina 1.2 + preparation
+#   conda install -c conda-forge fpocket   # or build from source
+#   pip install plip                       # needs openbabel with python bindings
+#
+# Then point the platform at this distro, e.g. in kinasepocket.toml:
+#   wsl_distro = "Ubuntu"
+name: kinasepocket-wsl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - numpy
+  - openbabel>=3.1          # GPL-2.0: used only as a CLI subprocess
+  - fpocket                 # MIT
+  - dssp                    # Boost Software License
+  - pip:
+      - vina>=1.2.7         # Apache-2.0, Linux wheels only
+      - meeko               # receptor/ligand preparation
+      - plip>=3.0.1         # GPL-2.0-only: used only as a CLI subprocess

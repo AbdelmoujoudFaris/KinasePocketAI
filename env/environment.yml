@@ -1,0 +1,28 @@
+# Windows-native environment: everything the application itself needs.
+# The compiled engines (fpocket, Vina, PLIP, DSSP, Open Babel) are installed
+# separately inside WSL2 - see env/environment.wsl.yml and docs/installation.md.
+name: kinasepocket
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - numpy>=1.26
+  - scipy>=1.11
+  - pandas
+  - biopython>=1.88
+  - rdkit>=2026.03
+  - fastapi
+  - uvicorn
+  - pydantic>=2
+  - freesasa
+  - prody
+  # P2Rank runs on the JVM and works natively on Windows. 2.5.1 supports
+  # Java 17-24; openjdk 21 is inside that range.
+  - openjdk=21
+  - pytest
+  - httpx
+  - ruff
+  - mypy
+  - pip:
+      - -e ..

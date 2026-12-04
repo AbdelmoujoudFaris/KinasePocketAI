@@ -1,0 +1,56 @@
+{
+ "FERM": {
+  "short": "FERM",
+  "name": "FERM",
+  "uniprot_feature": "FERM",
+  "evidence_codes": [
+   "ECO:0000255"
+  ],
+  "start": 24,
+  "end": 356,
+  "residues": 333,
+  "mean_plddt": 88.41,
+  "low_plddt_residues": 28,
+  "pdb_file": "JAK3_FERM_24-356.pdb"
+ },
+ "SH2": {
+  "short": "SH2",
+  "name": "SH2-like (atypical)",
+  "uniprot_feature": "SH2; atypical",
+  "evidence_codes": [],
+  "start": 375,
+  "end": 475,
+  "residues": 101,
+  "mean_plddt": 91.55,
+  "low_plddt_residues": 0,
+  "pdb_file": "JAK3_SH2_375-475.pdb"
+ },
+ "JH2": {
+  "short": "JH2",
+  "name": "JH2 pseudokinase",
+  "uniprot_feature": "Protein kinase 1",
+  "evidence_codes": [
+   "ECO:0000255"
+  ],
+  "start": 521,
+  "end": 781,
+  "residues": 261,
+  "mean_plddt": 92.16,
+  "low_plddt_residues": 3,
+  "pdb_file": "JAK3_JH2_521-781.pdb"
+ },
+ "JH1": {
+  "short": "JH1",
+  "name": "JH1 catalytic kinase",
+  "uniprot_feature": "Protein kinase 2",
+  "evidence_codes": [
+   "ECO:0000255"
+  ],
+  "start": 822,
+  "end": 1111,
+  "residues": 290,
+  "mean_plddt": 89.84,
+  "low_plddt_residues": 16,
+  "pdb_file": "JAK3_JH1_822-1111.pdb"
+ }
+}

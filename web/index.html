@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KinasePocket AI</title>
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1e222b;
+    --line: #2a2f3a;
+    --text: #e6e8ec;
+    --muted: #9aa3b2;
+    --accent: #5aa7ff;
+    --exp: #46c08a;
+    --db: #5aa7ff;
+    --pred: #e0a74a;
+    --inf: #b98ae0;
+    --none: #7a8290;
+    --warn: #e0a74a;
+    --crit: #e46b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    padding: 14px 20px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .tag { color: var(--muted); font-size: 12.5px; }
+  main { display: grid; grid-template-columns: 380px 1fr; min-height: calc(100vh - 53px); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .sidebar { border-right: 1px solid var(--line); padding: 16px; }
+  .content { padding: 16px 20px; overflow-x: hidden; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+  input, select, textarea, button {
+    width: 100%; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    font: inherit;
+  }
+  textarea { min-height: 54px; resize: vertical; }
+  button {
+    margin-top: 16px; background: var(--accent); color: #06111f;
+    border: none; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { opacity: .55; cursor: progress; }
+  .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 8px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .card h2 { font-size: 14px; margin: 0 0 10px; font-weight: 600; }
+  .card h3 { font-size: 12.5px; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+  .prov {
+    display: inline-block; font-size: 10.5px; padding: 1px 7px; border-radius: 10px;
+    border: 1px solid currentColor; margin-left: 8px; vertical-align: 1px;
+    white-space: nowrap;
+  }
+  .prov.EXPERIMENTAL { color: var(--exp); }
+  .prov.DATABASE_ANNOTATED { color: var(--db); }
+  .prov.COMPUTATIONALLY_PREDICTED { color: var(--pred); }
+  .prov.STRUCTURALLY_INFERRED { color: var(--inf); }
+  .prov.INSUFFICIENT_EVIDENCE { color: var(--none); }
+  .kv { display: grid; grid-template-columns: 190px 1fr; gap: 4px 12px; }
+  .kv dt { color: var(--muted); font-size: 12.5px; }
+  .kv dd { margin: 0; }
+  .caveat {
+    border-left: 3px solid var(--warn); padding: 6px 10px; margin: 6px 0;
+    background: #1b1d24; font-size: 12.5px; border-radius: 0 4px 4px 0;
+  }
+  .caveat.critical { border-left-color: var(--crit); }
+  .caveat.info { border-left-color: var(--muted); }
+  .caveat code { color: var(--muted); font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  #viewer { width: 100%; height: 420px; background: #0b0d11; border-radius: 6px; position: relative; }
+  .pill {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    background: var(--panel-2); border: 1px solid var(--line); margin: 2px 4px 2px 0;
+  }
+  .stage-ok { color: var(--exp); }
+  .stage-skip { color: var(--muted); }
+  .stage-fail { color: var(--crit); }
+  pre { background: #0b0d11; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 11.5px; }
+  .muted { color: var(--muted); }
+  .banner {
+    background: #1b1d24; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    padding: 10px 12px; border-radius: 0 6px 6px 0; font-size: 12.5px; margin-bottom: 14px;
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>KinasePocket AI</h1>
+  <span class="tag">Protein structure &middot; kinase biology &middot; molecular recognition</span>
+  <span class="tag" id="engine-status"></span>
+</header>
+
+<main>
+  <section class="sidebar">
+    <label for="input">Input</label>
+    <input id="input" value="3POZ" placeholder="PDB ID, UniProt accession, or sequence" />
+    <div class="hint">A PDB ID gives experimental coordinates. A UniProt accession
+      fetches the AlphaFold model, which is a prediction.</div>
+
+    <label for="chain">Chain (optional)</label>
+    <input id="chain" placeholder="longest chain by default" />
+
+    <label for="mode">Preparation mode</label>
+    <select id="mode">
+      <option value="protein_with_cofactors" selected>Protein with cofactors (default)</option>
+      <option value="original">Original coordinates</option>
+      <option value="protein_only">Protein only (removes metals)</option>
+      <option value="protein_with_selected_ligands">Protein with selected ligands</option>
+      <option value="docking_receptor">Docking receptor</option>
+      <option value="md_ready">MD-ready</option>
+    </select>
+
+    <label for="ligand">Ligand residue name (optional, e.g. MI1)</label>
+    <input id="ligand" placeholder="MI1, 7H4, ATP…" />
+    <p class="hint">Named here, the ligand is kept through preparation, so contact
+    and covalent analysis can measure against its real coordinates.</p>
+
+    <label for="smiles">Ligand SMILES (optional, for warhead analysis)</label>
+    <textarea id="smiles" placeholder="e.g. C=CC(=O)Nc1ccccc1"></textarea>
+
+    <label for="mutations">Mutations (comma separated, optional)</label>
+    <input id="mutations" placeholder="T790M, L858R" />
+
+    <label><input type="checkbox" id="pockets" checked style="width:auto"> Run pocket detection</label>
+
+    <button id="run">Analyse</button>
+    <div class="hint" id="status"></div>
+
+    <label for="past-runs">Past runs</label>
+    <select id="past-runs"><option value="">-</option></select>
+    <div class="hint">Every run is stored on disk with its inputs, parameters and
+      software versions. Selecting one re-displays the stored result; nothing is
+      recomputed.</div>
+  </section>
+
+  <section class="content">
+    <div class="banner">
+      Every value below carries a provenance badge. <span class="prov EXPERIMENTAL">experimentally observed</span>
+      <span class="prov DATABASE_ANNOTATED">database annotated</span>
+      <span class="prov COMPUTATIONALLY_PREDICTED">computationally predicted</span>
+      <span class="prov STRUCTURALLY_INFERRED">inferred from structure</span>
+      <span class="prov INSUFFICIENT_EVIDENCE">insufficient evidence</span>
+      Docking scores are not binding affinities.
+    </div>
+    <div id="results"><p class="muted">Run an analysis to see results.</p></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function provBadge(ev) {
+  if (!ev) return "";
+  const p = ev.provenance || "INSUFFICIENT_EVIDENCE";
+  const label = ev.provenance_label || p.toLowerCase().replace(/_/g, " ");
+  const conf = ev.confidence != null ? ` · confidence ${(ev.confidence * 100).toFixed(0)}%` : "";
+  return `<span class="prov ${p}">${label}${conf}</span>`;
+}
+
+function caveats(list) {
+  if (!list || !list.length) return "";
+  return list.map(c =>
+    `<div class="caveat ${c.severity}">${esc(c.message)} <code>${esc(c.code)}</code></div>`
+  ).join("");
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function kv(pairs) {
+  return `<dl class="kv">${pairs.map(([k, v]) =>
+    `<dt>${esc(k)}</dt><dd>${v == null || v === "" ? '<span class="muted">not established</span>' : v}</dd>`
+  ).join("")}</dl>`;
+}
+
+function stageClass(text) {
+  if (text.startsWith("completed")) return "stage-ok";
+  if (text.startsWith("failed")) return "stage-fail";
+  return "stage-skip";
+}
+
+function renderStages(stages) {
+  const rows = Object.entries(stages).map(([name, state]) =>
+    `<tr><td>${esc(name)}</td><td class="${stageClass(state)}">${esc(state)}</td></tr>`).join("");
+  return `<div class="card"><h2>Pipeline stages</h2><table>
+    <tr><th>Stage</th><th>Outcome</th></tr>${rows}</table>
+    <p class="hint">A skipped stage says why it was skipped. Nothing is substituted for a stage that did not run.</p>
+  </div>`;
+}
+
+function renderStructure(s) {
+  if (!s) return "";
+  const q = s.quality || {};
+  return `<div class="card"><h2>Structure <span class="prov EXPERIMENTAL">as parsed</span></h2>
+    ${kv([
+      ["Identifier", esc(s.identifier)],
+      ["Format", esc(s.source_format)],
+      ["Chains", (s.chains || []).map(c => `<span class="pill">${esc(c.chain_id)} · ${c.length} res</span>`).join("")],
+      ["Atoms", q.atom_count],
+      ["Metals", (q.metals || []).map(m => `<span class="pill">${esc(m)}</span>`).join("") || null],
+      ["Cofactors", (q.cofactors || []).map(m => `<span class="pill">${esc(m)}</span>`).join("") || null],
+      ["Candidate ligands", (q.candidate_ligands || []).map(m => `<span class="pill">${esc(m)}</span>`).join("") || null],
+      ["Waters", q.water_count],
+      ["Altloc policy", esc(q.altloc_policy)],
+      ["B-factor is pLDDT", q.b_factor_is_plddt ? "yes (predicted model)" : "no"],
+      ["Disulfides", (s.disulfides || []).map(d => `<span class="pill">${esc(d.residue_1)}–${esc(d.residue_2)} ${d.distance_a}Å</span>`).join("") || null],
+    ])}
+    ${caveats(s.caveats)}
+  </div>`;
+}
+
+function renderClassification(ev) {
+  if (!ev) return "";
+  if (!ev.value) {
+    return `<div class="card"><h2>Classification ${provBadge(ev)}</h2>${caveats(ev.caveats)}</div>`;
+  }
+  const v = ev.value;
+  const items = (v.evidence_items || []).map(i =>
+    `<tr><td>${esc(i.statement)}</td><td>${esc(i.supports)}</td><td>${i.weight}</td>
+     <td><span class="prov ${i.provenance}">${esc(i.provenance.toLowerCase().replace(/_/g," "))}</span></td></tr>`).join("");
+  return `<div class="card"><h2>Classification ${provBadge(ev)}</h2>
+    ${kv([
+      ["Verdict", `<strong>${esc(v.kinase_verdict)}</strong>`],
+      ["Protein class", esc(v.protein_class)],
+      ["Kinase group", esc(v.kinase_group)],
+      ["Kinase family", esc(v.kinase_family)],
+      ["Kinase domain", v.kinase_domain_range ? v.kinase_domain_range.join("–") : null],
+      ["Support", `kinase ${v.support.kinase} · against ${v.support.against_kinase} · impairment ${v.support.catalytic_impairment}`],
+    ])}
+    <h3>Why</h3>
+    <p>${(v.explanation || []).map(esc).join(" ")}</p>
+    <h3>Evidence used</h3>
+    <table><tr><th>Statement</th><th>Supports</th><th>Weight</th><th>Provenance</th></tr>${items}</table>
+    ${caveats(ev.caveats)}
+  </div>`;
+}
+
+function renderKinase(ev) {
+  if (!ev) return "";
+  if (!ev.value) return `<div class="card"><h2>Kinase annotation ${provBadge(ev)}</h2>${caveats(ev.caveats)}</div>`;
+  const v = ev.value, e = v.catalytic_elements, m = v.measurements;
+  const compat = v.inhibitor_type_compatibility || {};
+  const sub = v.pocket_subregions || {};
+  return `<div class="card"><h2>Kinase annotation ${provBadge(ev)}</h2>
+    ${kv([
+      ["Conformation", `<strong>${esc(v.conformation_summary)}</strong>`],
+      ["DFG basis", esc(v.dfg_state_basis)],
+      ["αC basis", esc(v.alpha_c_state_basis)],
+      ["Salt bridge (Lys–Glu)", m.salt_bridge_a != null ? `${m.salt_bridge_a} Å` : null],
+      ["DFG D1 / D2", (m.dfg_d1_a != null ? `${m.dfg_d1_a} Å` : "–") + " / " + (m.dfg_d2_a != null ? `${m.dfg_d2_a} Å` : "–")],
+      ["β3 lysine", esc(e.beta3_lysine)],
+      ["αC glutamate", esc(e.alpha_c_glutamate)],
+      ["HRD aspartate", esc(e.hrd_aspartate)],
+      ["DFG", [e.dfg_aspartate, e.dfg_phenylalanine, e.dfg_glycine].filter(Boolean).map(esc).join(" · ")],
+      ["Gatekeeper", esc(e.gatekeeper)],
+      ["Glycine-rich loop", (e.g_loop || []).map(esc).join(" · ")],
+      ["KLIFS source", esc(v.klifs_source_structure)],
+      ["KLIFS subregions mapped", Object.keys(sub).length ? Object.keys(sub).map(k => `<span class="pill">${esc(k)} (${sub[k].length})</span>`).join("") : null],
+    ])}
+    <h3>Inhibitor-type compatibility (structural, not a binding prediction)</h3>
+    ${kv(Object.entries(compat).map(([k, val]) => [k, esc(val)]))}
+    ${caveats(ev.caveats)}
+  </div>`;
+}
+
+function renderPockets(ev) {
+  if (!ev) return "";
+  if (!ev.value) return `<div class="card"><h2>Pockets ${provBadge(ev)}</h2>${caveats(ev.caveats)}</div>`;
+  const v = ev.value;
+  const rows = (v.pockets || []).map(p => `<tr>
+      <td>${esc(p.pocket_id)}</td>
+      <td>${esc(p.consensus_level)}</td>
+      <td>${(p.engine_results || []).map(r => `<span class="pill">${esc(r.engine)} #${r.rank}${r.score != null ? " · " + r.score : ""}</span>`).join("")}</td>
+      <td>${p.residue_count}</td>
+      <td><strong>${esc(p.site_assignment)}</strong><br><span class="muted">${esc(p.site_assignment_basis)}</span></td>
+      <td>${Object.keys(p.klifs_subregions || {}).map(k => `<span class="pill">${esc(k)}</span>`).join("") || '<span class="muted">–</span>'}</td>
+      <td>${Object.entries(p.ligand_overlap || {}).map(([k, val]) => `${esc(k)} ${(val*100).toFixed(0)}%`).join("<br>") || '<span class="muted">–</span>'}</td>
+    </tr>`).join("");
+  return `<div class="card"><h2>Binding pockets ${provBadge(ev)}</h2>
+    ${kv([
+      ["Engines used", (v.engines_used || []).map(e => `<span class="pill">${esc(e)}</span>`).join("")],
+      ["Engines unavailable", (v.engines_unavailable || []).map(e => `<span class="pill">${esc(e)}</span>`).join("") || "none"],
+      ["Top pocket multi-engine", v.agreement && v.agreement.top_ranked_pocket_has_multi_engine_support === true ? "yes" :
+        v.agreement && v.agreement.top_ranked_pocket_has_multi_engine_support === false ? "no" : null],
+    ])}
+    <table><tr><th>ID</th><th>Consensus</th><th>Engine ranks</th><th>Residues</th><th>Site assignment</th><th>KLIFS</th><th>Ligand overlap</th></tr>${rows}</table>
+    <p class="hint">${esc(v.interpretation_note)}</p>
+    ${caveats(ev.caveats)}
+  </div>`;
+}
+
+const INTERACTION_COLOURS = {
+  hydrogen_bond: "#4da3ff",
+  hydrophobic_interaction: "#c8a24a",
+  pi_stacking: "#39b56a",
+  pi_cation_interaction: "#39b56a",
+  salt_bridge: "#e06c9f",
+  water_bridge: "#58c6d6",
+  halogen_bond: "#9a7bd6",
+  metal_complex: "#d08a4a",
+};
+
+function renderInteractions(ev) {
+  if (!ev || !ev.value) return "";
+  const v = ev.value;
+  const totals = Object.entries(v.interaction_totals || {}).filter(([, n]) => n > 0);
+  const pills = totals.map(([k, n]) =>
+    `<span class="pill" style="border-color:${INTERACTION_COLOURS[k] || "#888"}">
+       ${esc(k.replace(/_/g, " "))} · ${n}</span>`).join("");
+
+  const blocks = (v.ligands || []).map(lig => {
+    const rows = (lig.interactions || []).map(i => `<tr>
+        <td><span class="pill" style="border-color:${INTERACTION_COLOURS[i.type] || "#888"}">
+            ${esc(i.type.replace(/_/g, " "))}</span></td>
+        <td><strong>${esc(i.residue_label)}</strong></td>
+        <td>${i.distance_a != null ? i.distance_a + " Å" : "–"}</td>
+        <td>${i.angle_deg != null ? i.angle_deg + "°" : "–"}</td>
+        <td>${i.protein_is_donor == null ? "–" : (i.protein_is_donor ? "protein" : "ligand")}</td>
+      </tr>`).join("");
+    return `<h3>Ligand ${esc(lig.ligand_code)} · chain ${esc(lig.chain)} · residue ${esc(lig.seq_id)}</h3>
+      <p class="hint">Contacted residues:
+        ${(lig.contacted_residues || []).map(r => `<span class="pill">${esc(r)}</span>`).join(" ")}</p>
+      <table><tr><th>Interaction</th><th>Residue</th><th>Distance</th><th>Angle</th><th>Donor</th></tr>
+        ${rows}</table>`;
+  }).join("");
+
+  return `<div class="card"><h2>Ligand interactions ${provBadge(ev)}</h2>
+    ${kv([
+      ["Engine", `${esc(v.engine)} ${esc(v.engine_version || "")}`],
+      ["Total interactions", `<strong>${v.total_interactions}</strong>`],
+      ["Breakdown", pills || null],
+    ])}
+    ${blocks}
+    <p class="hint">${esc(v.scope_note)}</p>
+    ${caveats(ev.caveats)}
+  </div>`;
+}
+
+function renderCovalent(ev) {
+  if (!ev || !ev.value) return "";
+  const v = ev.value;
+  const warheads = (v.warheads || []).map(w => `<span class="pill">${esc(w.name)} · ${esc(w.reversibility)}</span>`).join("");
+  const contacts = (v.warhead_nucleophile_contacts || []).map(c =>
+    `<tr><td>${esc(c.nucleophile)}</td><td>${esc(c.attacking_atom)}</td><td>${c.distance_a} Å</td>
+     <td>${c.bond_appears_formed ? "yes" : "no"}</td><td>${esc(c.klifs_subregion || "–")}</td></tr>`).join("");
+  const nucleos = (v.nucleophiles || []).slice(0, 40).map(n =>
+    `<span class="pill">${esc(n.residue_label)} · ${esc(n.burial_proxy)}${n.klifs_subregion ? " · " + esc(n.klifs_subregion) : ""}</span>`).join("");
+  return `<div class="card"><h2>Covalent analysis ${provBadge(ev)}</h2>
+    ${kv([
+      ["Classification", `<strong>${esc(v.classification)}</strong>`],
+      ["Basis", esc(v.basis)],
+      ["Ligand", esc(v.ligand_label)],
+      ["Warheads matched", warheads || null],
+      ["Nucleophiles found", `${v.nucleophile_count} · ${nucleos}`],
+    ])}
+    ${contacts ? `<h3>Warhead–nucleophile contacts</h3><table>
+      <tr><th>Nucleophile</th><th>Atom</th><th>Distance</th><th>Bonded in model</th><th>KLIFS</th></tr>${contacts}</table>` : ""}
+    <p class="hint">${esc(v.scope_note)}</p>
+    ${caveats(ev.caveats)}
+  </div>`;
+}
+
+function renderMutations(list) {
+  if (!list || !list.length) return "";
+  const cards = list.filter(Boolean).map(ev => {
+    if (!ev.value) return `<div class="card"><h2>Mutation ${provBadge(ev)}</h2>${caveats(ev.caveats)}</div>`;
+    const v = ev.value, p = v.property_changes || {};
+    return `<div class="card"><h2>Mutation ${esc(v.substitution.label)} ${provBadge(ev)}</h2>
+      ${kv([
+        ["Found in structure", v.found_in_structure ? esc(v.observed_residue) : "no"],
+        ["Wild type matches", v.wild_type_matches_structure == null ? null : (v.wild_type_matches_structure ? "yes" : "NO — check numbering")],
+        ["Structural role", esc(v.structural_role)],
+        ["KLIFS subregion", esc(v.klifs_subregion)],
+        ["Volume change", p.volume_change_a3 != null ? `${p.volume_change_a3} Å³ (${esc(p.volume_direction)})` : null],
+        ["H-bond change", p.hbond_donor_change != null ? `donors ${p.hbond_donor_change}, acceptors ${p.hbond_acceptor_change}` : null],
+        ["Nearest ligand", v.distance_to_nearest_ligand_a != null ? `${v.distance_to_nearest_ligand_a} Å` : null],
+        ["UniProt variant", esc(v.uniprot_variant_annotation)],
+      ])}
+      <h3>Hypothesis</h3><p>${esc(v.hypothesis)}</p>
+      <p class="hint">${esc(v.confidence_statement)}</p>
+      ${caveats(ev.caveats)}
+    </div>`;
+  }).join("");
+  return cards;
+}
+
+function renderSelectivity(ev) {
+  if (!ev) return "";
+  if (!ev.value) return `<div class="card"><h2>Selectivity ${provBadge(ev)}</h2>${caveats(ev.caveats)}</div>`;
+  const v = ev.value;
+  const rows = (v.comparisons || []).slice(0, 15).map(c =>
+    `<tr><td>${esc(c.other_kinase)}</td><td>${esc(c.other_group || "–")}</td>
+     <td>${c.identity_fraction != null ? (c.identity_fraction*100).toFixed(0) + "%" : "–"}</td>
+     <td>${esc(c.similarity_label)}</td>
+     <td>${(c.critical_divergences || []).map(d => `<span class="pill">${d.klifs_position} ${esc(d.query_residue)}→${esc(d.other_residue)}</span>`).join("") || "–"}</td></tr>`).join("");
+  return `<div class="card"><h2>Selectivity rationale ${provBadge(ev)}</h2>
+    <p>${esc(v.summary)}</p>
+    <table><tr><th>Kinase</th><th>Group</th><th>Pocket identity</th><th>Label</th><th>Critical divergences</th></tr>${rows}</table>
+    <p class="hint">${esc(v.scope_note)}</p>
+    ${caveats(ev.caveats)}
+  </div>`;
+}
+
+function renderPreparation(ev) {
+  if (!ev || !ev.value) return "";
+  const v = ev.value;
+  return `<div class="card"><h2>Preparation report ${provBadge(ev)}</h2>
+    ${kv([
+      ["Mode", esc(v.mode)],
+      ["Water policy", `${esc(v.water_policy)} (kept ${v.waters.retained}, removed ${v.waters.removed})`],
+      ["Retained metals", (v.metals.retained || []).map(esc).join(", ") || null],
+      ["Removed metals", (v.metals.removed || []).map(esc).join(", ") || "none"],
+      ["Retained heterogroups", (v.heterogroups.retained || []).map(esc).join(", ") || null],
+      ["Removed heterogroups", (v.heterogroups.removed || []).map(esc).join(", ") || "none"],
+      ["Hydrogens removed", v.hydrogens_removed === undefined ? null : String(v.hydrogens_removed)],
+      ["Protonation", esc(v.protonation_method)],
+    ])}
+    ${(v.metal_sites || []).length ? `<h3>Metal coordination</h3>` + (v.metal_sites).map(m =>
+      `<p><strong>${esc(m.metal)}</strong> · ${m.coordination_number}-coordinate · ${esc(m.geometry)}
+       ${m.geometry_is_assessed ? "" : '<span class="muted">(from coordination number only)</span>'}<br>` +
+      (m.coordinating_atoms || []).map(a => `<span class="pill">${esc(a.residue)}:${esc(a.atom)} ${a.distance_a}Å</span>`).join("") + `</p>`).join("") : ""}
+    ${caveats(ev.caveats)}
+  </div>`;
+}
+
+function renderViewer(runId, result) {
+  const pockets = result.pockets && result.pockets.value ? result.pockets.value.pockets : [];
+  const html = `<div class="card"><h2>3D structure</h2><div id="viewer"></div>
+    <p class="hint">Grey cartoon: protein. Orange sticks: candidate ligands. Green spheres: metals.
+      Blue: residues lining the top-ranked pocket. Rendering is for inspection, not measurement.</p></div>`;
+  setTimeout(() => {
+    const el = document.getElementById("viewer");
+    if (!el) return;
+    if (typeof $3Dmol === "undefined") {
+      el.style.height = "auto";
+      el.innerHTML = '<p class="muted" style="padding:12px">The 3D viewer library' +
+        ' (3Dmol.js) could not be loaded from its CDN, so no structure is drawn.' +
+        ' The analysis above is unaffected: it was computed on the server.</p>';
+      return;
+    }
+    fetch(`/api/runs/${runId}/structure`).then(r => r.ok ? r.text() : null).then(pdb => {
+      if (!pdb) { el.innerHTML = '<p class="muted" style="padding:12px">No prepared structure for this run.</p>'; return; }
+      const viewer = $3Dmol.createViewer(el, { backgroundColor: "#0b0d11" });
+      viewer.addModel(pdb, "pdb");
+      viewer.setStyle({}, { cartoon: { color: "#8c93a0" } });
+      viewer.setStyle({ hetflag: true }, { stick: { colorscheme: "orangeCarbon", radius: 0.2 } });
+      viewer.setStyle({ resn: ["MG", "MN", "ZN", "CA", "FE", "NI", "CU"] }, { sphere: { color: "#46c08a", radius: 0.8 } });
+      if (pockets.length) {
+        const spec = pockets[0].residue_labels.map(l => {
+          const m = /^([^:]+):[A-Za-z?]{0,3}(-?\d+)/.exec(l);
+          return m ? { chain: m[1], resi: parseInt(m[2], 10) } : null;
+        }).filter(Boolean);
+        spec.forEach(s => viewer.addStyle(s, { stick: { color: "#5aa7ff", radius: 0.14 } }));
+      }
+      viewer.zoomTo();
+      viewer.render();
+    }).catch(() => { el.innerHTML = '<p class="muted" style="padding:12px">Viewer could not load the structure.</p>'; });
+  }, 0);
+  return html;
+}
+
+// FastAPI returns `detail` as a string for a raised HTTPException but as an
+// array of objects for a request-validation error. Interpolating the latter
+// straight into the page prints "[object Object]" and hides the real problem.
+function describeError(data, resp) {
+  const detail = data && data.detail;
+  if (typeof detail === "string" && detail) return detail;
+  if (Array.isArray(detail)) {
+    const lines = detail.map(d => {
+      if (typeof d === "string") return d;
+      const where = Array.isArray(d.loc) ? d.loc.filter(p => p !== "body").join(".") : "";
+      const msg = d.msg || JSON.stringify(d);
+      return where ? `${where}: ${msg}` : msg;
+    });
+    if (lines.length) return lines.join("; ");
+  }
+  if (detail) return JSON.stringify(detail);
+  return `${resp.status} ${resp.statusText}`;
+}
+
+async function run() {
+  const btn = $("run");
+  btn.disabled = true;
+  $("status").textContent = "Running…";
+  const body = {
+    input: $("input").value.trim(),
+    chain_id: $("chain").value.trim() || null,
+    preparation_mode: $("mode").value,
+    ligand_label: $("ligand").value.trim() || null,
+    ligand_smiles: $("smiles").value.trim() || null,
+    mutations: $("mutations").value.split(",").map(s => s.trim()).filter(Boolean),
+    run_pocket_detection: $("pockets").checked,
+  };
+  try {
+    const resp = await fetch("/api/analyse", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      $("results").innerHTML = `<div class="card"><h2>Analysis failed</h2>
+        <div class="caveat critical">${esc(describeError(data, resp))}</div>
+        <p class="hint">The platform reports failures rather than returning a partial result that looks complete.</p></div>`;
+      return;
+    }
+    renderResult(data);
+    $("status").textContent = "Done.";
+  } catch (err) {
+    $("results").innerHTML = `<div class="card"><h2>Request failed</h2>
+      <div class="caveat critical">${esc(err.message)}</div></div>`;
+    $("status").textContent = "";
+  } finally {
+    btn.disabled = false;
+    loadPastRuns();
+  }
+}
+
+function renderResult(data, note) {
+    $("results").innerHTML =
+      (note ? `<div class="banner">${esc(note)}</div>` : "") +
+      `<div class="card"><h2>Run ${esc(data.run_id)}</h2>${kv([
+        ["Input", `${esc(data.request.input)} · recognised as ${esc(data.input_kind)}`],
+        ["Resolved identifier", esc(data.resolved_identifier)],
+        ["Run directory", `<code>${esc(data.run_dir)}</code>`],
+        ["Sources", (data.sources || []).map(s => `<span class="pill">${esc(s.name)}${s.retrieved_at ? " · " + esc(s.retrieved_at) : ""}</span>`).join("") || null],
+      ])}${caveats(data.caveats)}</div>` +
+      renderStages(data.stages) +
+      renderClassification(data.classification) +
+      renderKinase(data.kinase_annotation) +
+      renderPockets(data.pockets) +
+      renderViewer(data.run_id, data) +
+      renderInteractions(data.interactions) +
+      renderCovalent(data.covalent) +
+      renderMutations(data.mutations) +
+      renderSelectivity(data.selectivity) +
+      renderStructure(data.structure) +
+      renderPreparation(data.preparation);
+}
+
+async function loadPastRuns() {
+  try {
+    const runs = await (await fetch("/api/runs")).json();
+    const select = $("past-runs");
+    const current = select.value;
+    select.innerHTML = '<option value="">-</option>' + runs.map(r =>
+      `<option value="${esc(r.run_id)}">${esc(r.run_id)} - ${esc(r.status || "")}</option>`
+    ).join("");
+    select.value = current;
+  } catch (err) { /* the list is a convenience; a failure must not hide results */ }
+}
+
+async function openPastRun(runId) {
+  if (!runId) return;
+  $("status").textContent = "Loading stored run...";
+  const resp = await fetch(`/api/runs/${encodeURIComponent(runId)}/outputs/result`);
+  if (!resp.ok) {
+    $("results").innerHTML = `<div class="card"><h2>Run not readable</h2>
+      <div class="caveat critical">This run has no stored result document. Runs
+      recorded before that document was written cannot be re-displayed, and
+      nothing will be reconstructed from the parts.</div></div>`;
+    $("status").textContent = "";
+    return;
+  }
+  renderResult(await resp.json(), "Stored result, read back from disk. Nothing was recomputed.");
+  $("status").textContent = "";
+}
+
+$("run").addEventListener("click", run);
+$("past-runs").addEventListener("change", (e) => openPastRun(e.target.value));
+loadPastRuns();
+
+fetch("/api/health").then(r => r.json()).then(h => {
+  const engines = h.engines_available || [];
+  $("engine-status").textContent =
+    (engines.length ? "engines: " + engines.join(", ") : "no external engines installed") +
+    (h.offline_mode ? " · offline mode" : "");
+}).catch(() => {});
+</script>
+</body>
+</html>

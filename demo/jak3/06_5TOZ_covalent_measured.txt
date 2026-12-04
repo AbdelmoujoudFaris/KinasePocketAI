@@ -1,0 +1,277 @@
+## Run (d3): the covalent measurement, with the 7H4 adduct retained
+## through preparation.
+##
+## Why this run exists. Runs (d) and (d2) both reported
+##   'warhead_present_no_nucleophile_in_range'
+## because the covalent stage measures distances on the PREPARED structure, and
+## no CLI option keeps a named inhibitor through preparation:
+##   - PreparationRequest has a 'keep_heterogroups' field, but
+##     Pipeline builds PreparationRequest(mode=...) only and never passes
+##     request.ligand_label into it
+##     (src/kinasepocket/analysis/pipeline.py:184-186)
+##   - _keep_heterogroup() treats PROTEIN_WITH_SELECTED_LIGANDS exactly like
+##     PROTEIN_WITH_COFACTORS: 'return res.is_metal or res.is_cofactor'
+##     (src/kinasepocket/io/prepare.py:342-343)
+##   so the selected-ligands mode currently selects no ligands.
+## That is a real gap, reported rather than patched around in the source.
+## No source file was edited. The run below uses the public Python API with
+## keep_heterogroups=('7H4',) to supply what the CLI cannot, on the very mmCIF
+## the platform itself fetched from RCSB in run (d).
+## script: scratchpad/covalent_5toz.py (copied below the output)
+## started: 2026-12-03T20:23:35Z
+==============================================================
+
+input mmCIF: C:\Users\<user>\AppData\Local\KinasePocketAI\runs\20261203T202017489906-cf1cfbe7\inputs\5TOZ.cif
+parsed candidate ligands : ['A:7H41201']
+prepared candidate ligands: ['A:7H41201']
+
+ligand_label      : A:7H41201
+classification    : covalent_bond_observed_in_model
+basis             : C9 of A:7H41201 is 1.81 A from A:CYS909:SG, which is bond-length distance. This is an observation of the deposited coordinates, not a prediction. Confirm against the deposition's own LINK records before publishing.
+warheads detected : ['acrylamide']
+nucleophile_count : 8
+
+warhead/nucleophile contacts actually measured:
+   {'nucleophile': 'A:CYS909', 'attacking_atom': 'SG', 'ligand_atom': 'C9', 'ligand_atom_element': 'C', 'distance_a': 1.81, 'bond_appears_formed': True, 'klifs_subregion': None, 'interpretation': 'distance is consistent with a covalent bond modelled in the deposited coordinates'}
+
+per-cysteine record:
+   A:CYS839     in_pocket=False  burial=buried    neighbours=103
+   A:CYS909     in_pocket=False  burial=buried    neighbours=86
+   A:CYS934     in_pocket=False  burial=buried    neighbours=110
+   A:CYS945     in_pocket=False  burial=buried    neighbours=98
+   A:CYS1024    in_pocket=False  burial=buried    neighbours=110
+   A:CYS1028    in_pocket=False  burial=buried    neighbours=89
+   A:CYS1066    in_pocket=False  burial=buried    neighbours=95
+   A:CYS1077    in_pocket=False  burial=buried    neighbours=118
+
+provenance : 2
+method     : kinasepocket.analysis.covalent.assess_covalent_potential
+parameters : {'bond_formed_threshold_a': 2.2, 'plausible_contact_threshold_a': 6.0, 'ligand_smiles_supplied': True}
+
+caveats carried on this record:
+   [no_covalent_docking] This platform does not perform covalent docking. Nothing here predicts a covalent binding pose or a labelling rate.
+   [warhead_is_substructure_only] A warhead substructure match indicates electrophilic potential. It does not establish that the group is reactive in this molecular context, nor that it will label this target.
+   [burial_is_a_proxy] Burial is a heavy-atom count, not a solvent-accessible surface area. Install FreeSASA for a proper accessibility calculation.
+   [reactivity_not_predicted] Accessibility is reported; intrinsic reactivity (thiol pKa, local electrostatics, desolvation) is not computed and must not be inferred from accessibility alone.
+
+full record as serialised by the platform:
+{
+ "value": {
+  "ligand_label": "A:7H41201",
+  "warheads": [
+   {
+    "name": "acrylamide",
+    "smarts": "C=CC(=O)N",
+    "typical_nucleophile": "cysteine",
+    "reversibility": "irreversible",
+    "atom_indices": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "electrophilic_atom_index": 0
+   }
+  ],
+  "nucleophile_count": 8,
+  "nucleophiles": [
+   {
+    "residue_label": "A:CYS839",
+    "residue_type": "CYS",
+    "attacking_atom": "SG",
+    "chemistry": "thiolate",
+    "neighbour_heavy_atom_count": 103,
+    "klifs_subregion": null,
+    "in_pocket": false,
+    "burial_proxy": "buried"
+   },
+   {
+    "residue_label": "A:CYS909",
+    "residue_type": "CYS",
+    "attacking_atom": "SG",
+    "chemistry": "thiolate",
+    "neighbour_heavy_atom_count": 86,
+    "klifs_subregion": null,
+    "in_pocket": false,
+    "burial_proxy": "buried"
+   },
+   {
+    "residue_label": "A:CYS934",
+    "residue_type": "CYS",
+    "attacking_atom": "SG",
+    "chemistry": "thiolate",
+    "neighbour_heavy_atom_count": 110,
+    "klifs_subregion": null,
+    "in_pocket": false,
+    "burial_proxy": "buried"
+   },
+   {
+    "residue_label": "A:CYS945",
+    "residue_type": "CYS",
+    "attacking_atom": "SG",
+    "chemistry": "thiolate",
+    "neighbour_heavy_atom_count": 98,
+    "klifs_subregion": null,
+    "in_pocket": false,
+    "burial_proxy": "buried"
+   },
+   {
+    "residue_label": "A:CYS1024",
+    "residue_type": "CYS",
+    "attacking_atom": "SG",
+    "chemistry": "thiolate",
+    "neighbour_heavy_atom_count": 110,
+    "klifs_subregion": null,
+    "in_pocket": false,
+    "burial_proxy": "buried"
+   },
+   {
+    "residue_label": "A:CYS1028",
+    "residue_type": "CYS",
+    "attacking_atom": "SG",
+    "chemistry": "thiolate",
+    "neighbour_heavy_atom_count": 89,
+    "klifs_subregion": null,
+    "in_pocket": false,
+    "burial_proxy": "buried"
+   },
+   {
+    "residue_label": "A:CYS1066",
+    "residue_type": "CYS",
+    "attacking_atom": "SG",
+    "chemistry": "thiolate",
+    "neighbour_heavy_atom_count": 95,
+    "klifs_subregion": null,
+    "in_pocket": false,
+    "burial_proxy": "buried"
+   },
+   {
+    "residue_label": "A:CYS1077",
+    "residue_type": "CYS",
+    "attacking_atom": "SG",
+    "chemistry": "thiolate",
+    "neighbour_heavy_atom_count": 118,
+    "klifs_subregion": null,
+    "in_pocket": false,
+    "burial_proxy": "buried"
+   }
+  ],
+  "warhead_nucleophile_contacts": [
+   {
+    "nucleophile": "A:CYS909",
+    "attacking_atom": "SG",
+    "ligand_atom": "C9",
+    "ligand_atom_element": "C",
+    "distance_a": 1.81,
+    "bond_appears_formed": true,
+    "klifs_subregion": null,
+    "interpretation": "distance is consistent with a covalent bond modelled in the deposited coordinates"
+   }
+  ],
+  "classification": "covalent_bond_observed_in_model",
+  "basis": "C9 of A:7H41201 is 1.81 A from A:CYS909:SG, which is bond-length distance. This is an observation of the deposited coordinates, not a prediction. Confirm against the deposition's own LINK records before publishing.",
+  "rdkit_available": true,
+  "scope_note": "Covalent site and warhead analysis only. This platform does not perform covalent docking, and does not predict intrinsic nucleophile reactivity (pKa, electrostatics, desolvation)."
+ },
+ "provenance": "COMPUTATIONALLY_PREDICTED",
+ "provenance_label": "computationally predicted",
+ "is_prediction": true,
+ "source": null,
+ "method": {
+  "algorithm": "kinasepocket.analysis.covalent.assess_covalent_potential",
+  "software_version": null,
+  "parameters": {
+   "bond_formed_threshold_a": 2.2,
+   "plausible_contact_threshold_a": 6.0,
+   "ligand_smiles_supplied": true
+  },
+  "seed": null,
+  "command": null
+ },
+ "confidence": null,
+ "caveats": [
+  {
+   "code": "no_covalent_docking",
+   "message": "This platform does not perform covalent docking. Nothing here predicts a covalent binding pose or a labelling rate.",
+   "severity": "info"
+  },
+  {
+   "code": "warhead_is_substructure_only",
+   "message": "A warhead substructure match indicates electrophilic potential. It does not establish that the group is reactive in this molecular context, nor that it will label this target.",
+   "severity": "warning"
+  },
+  {
+   "code": "burial_is_a_proxy",
+   "message": "Burial is a heavy-atom count, not a solvent-accessible surface area. Install FreeSASA for a proper accessibility calculation.",
+   "severity": "info"
+  },
+  {
+   "code": "reactivity_not_predicted",
+   "message": "Accessibility is reported; intrinsic reactivity (thiol pKa, local electrostatics, desolvation) is not computed and must not be inferred from accessibility alone.",
+   "severity": "warning"
+  }
+ ]
+}
+
+## finished: 2026-12-03T20:23:35Z
+
+==============================================================
+## the script that produced the above
+==============================================================
+"""Run (d3): keep the 7H4 adduct through preparation, then measure the
+warhead-to-nucleophile distances. Public API only; no source file was edited.
+Input is the mmCIF the platform itself fetched from RCSB during run (d)."""
+import json
+from pathlib import Path
+from kinasepocket.io.prepare import PreparationMode, PreparationRequest, prepare_structure
+from kinasepocket.io.structure import parse_structure
+from kinasepocket.analysis.covalent import assess_covalent_potential
+
+CIF = Path(r"C:\Users\<user>\AppData\Local\KinasePocketAI\runs"
+           r"\20261203T202017489906-cf1cfbe7\inputs\5TOZ.cif")
+PARENT_ACRYLAMIDE = "C=CC(=O)N1C[C@@H](CC[C@@H]1C)Nc2ncnc3[nH]ccc23"
+
+print("input mmCIF:", CIF)
+parsed = parse_structure(CIF.read_bytes(), identifier="5TOZ")
+print("parsed candidate ligands :", [r.label for r in parsed.candidate_ligands])
+
+prepared, prep = prepare_structure(parsed, PreparationRequest(
+    mode=PreparationMode.PROTEIN_WITH_SELECTED_LIGANDS,
+    keep_heterogroups=("7H4",),
+))
+print("prepared candidate ligands:", [r.label for r in prepared.candidate_ligands])
+print()
+
+cov = assess_covalent_potential(prepared, ligand_label="7H4",
+                                ligand_smiles=PARENT_ACRYLAMIDE)
+v = cov.value
+print("ligand_label      :", v.ligand_label)
+print("classification    :", v.classification)
+print("basis             :", v.basis)
+print("warheads detected :", [w.name for w in v.warheads])
+print("nucleophile_count :", len(v.nucleophiles))
+print()
+print("warhead/nucleophile contacts actually measured:")
+if not v.contacts:
+    print("   (none)")
+for c in v.contacts:
+    print("  ", c)
+print()
+print("per-cysteine record:")
+for n in v.nucleophiles:
+    print("   {:12s} in_pocket={!s:6s} burial={:9s} neighbours={}".format(
+        n.residue_label, n.in_pocket, n.burial_proxy,
+        n.neighbour_heavy_atom_count))
+print()
+print("provenance :", cov.provenance.value)
+print("method     :", cov.method.algorithm)
+print("parameters :", cov.method.parameters)
+
+print()
+print("caveats carried on this record:")
+for c in cov.caveats:
+    print("   [{}] {}".format(c.code, c.message))
+print()
+print("full record as serialised by the platform:")
+print(json.dumps(cov.to_dict(), indent=1))

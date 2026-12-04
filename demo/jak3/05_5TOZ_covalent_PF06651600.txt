@@ -1,0 +1,194 @@
+## Run (d): human JAK3 kinase domain covalently bound at Cys909
+## PDB 5TOZ - verified on RCSB before use:
+##   title     : JAK3 with covalent inhibitor PF-06651600
+##   method    : X-RAY DIFFRACTION, 1.98 A
+##   UniProt   : P52333 (human JAK3), aligned region 812-1124 = JH1 kinase domain
+##   ligand    : 7H4 = 1-{(2S,5R)-2-methyl-5-[(7H-pyrrolo[2,3-d]pyrimidin-4-yl)amino]piperidin-1-yl}propan-1-one, C15 H21 N5 O
+##               (also SO4, a crystallisation ion)
+##   NOTE on the SMILES used below. The deposited 7H4 is the PROPANAMIDE, i.e.
+##   the already-reacted adduct of PF-06651600 after Michael addition to Cys909;
+##   its own SMILES therefore carries no warhead. To exercise warhead analysis the
+##   parent acrylamide was supplied, derived from the RCSB 7H4 SMILES
+##     CCC(=O)N1C[C@@H](CC[C@@H]1C)Nc2ncnc3[nH]ccc23     (deposited adduct)
+##   by restoring the alpha,beta-unsaturation of the acryloyl group:
+##     C=CC(=O)N1C[C@@H](CC[C@@H]1C)Nc2ncnc3[nH]ccc23    (PF-06651600 as dosed)
+##   This is a documented derivation, not a lookup, and is stated as such.
+## command: kinasepocket analyse 5TOZ --ligand 7H4 --smiles <parent acrylamide>
+## started: 2026-12-03T20:20:17Z   (ONLINE - no --offline)
+==============================================================
+
+
+KinasePocket AI - run 20261203T202017489906-cf1cfbe7
+input: 5TOZ  (recognised as pdb_id)
+run directory: C:\Users\<user>\AppData\Local\KinasePocketAI\runs\20261203T202017489906-cf1cfbe7
+
+Pipeline stages
+  ok   resolve_input: completed: experimental structure from RCSB PDB
+  ok   parse_structure: completed
+  ok   prepare: completed
+  --   annotation: skipped: no UniProt accession available for this input, so curated annotation and domain assignment are unavailable
+  ok   motifs: completed
+  ok   klifs: completed
+  ok   classification: completed
+  ok   kinase_annotation: completed
+  ok   pockets: completed
+  ok   covalent: completed
+
+Structure
+  1 chain(s), 278 residues, 2448 atoms
+  candidate ligands: A:7H41201
+
+Catalytic motifs  [inferred from structural evidence, confidence 100%]
+  scanned: whole sequence (no domain window), 278 residues
+  G-loop GKGNFG at 15-20
+  VAIK   VAVK at 38-41, key residue K41
+  HRD    HRD at 129-131, key residue D131
+  DFG    DFG at 149-151, key residue D149
+  APE    APE at 177-179
+  canonical order: yes, 5/5 canonical
+
+Classification  [inferred from structural evidence, confidence 84%]
+  verdict: kinase_catalytically_competent
+  class:   protein_kinase
+  - Aggregate support: kinase 1.60, against 0.00, catalytic impairment 0.00 (kinase call requires >= 1.00).
+  - Kinase fold established and all three catalytic elements (beta3 lysine, HRD aspartate, DFG aspartate) were matched, so the protein is predicted to be catalytically competent.
+
+Kinase annotation  [computationally predicted]
+  conformation: DFG-intermediate / alphaC-in
+    DFG: D1 = 5.81 A and D2 = 13.18 A match neither the DFG-in nor the DFG-out criterion; the conformation is intermediate or the thresholds do not apply to this family
+    aC:  Lys-Glu ion pair at 2.77 A (<= 4.0): the salt bridge is formed, which is the active-like alphaC-in arrangement
+  beta3 lysine: A:LYS855
+  alphaC glutamate: A:GLU871
+  HRD aspartate: A:ASP949
+  DFG aspartate: A:ASP967
+  gatekeeper: not located
+
+Pockets  [computationally predicted]
+  engines used: kpai-grid, p2rank
+  engines unavailable: fpocket
+  pocket_1: unassigned [single_engine] 57 residues - p2rank #1 (11.39), kpai-grid #1 (543.0)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+  pocket_2: unassigned [single_engine] 16 residues - p2rank #2 (3.46), kpai-grid #2 (45.0)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+  pocket_3: unassigned [single_engine] 5 residues - p2rank #3 (1.19)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+
+Covalent analysis  [computationally predicted]
+  warhead_present_no_nucleophile_in_range
+  The ligand carries an electrophilic warhead but no nucleophilic residue lies within 6.0 A of it in this structure.
+
+Caveats
+   ! [no_accession] Without a UniProt accession, domain annotation falls back to motif patterns only. Supply an accession for a defensible classification.
+   ! [missing_residues] 8 residue(s) are absent from the model across 1 chain(s). Pocket shape and interaction analysis near a gap may be wrong; gaps are reported, never filled in.
+   ! [missing_side_chain_atoms] 13 residue(s) have incomplete side chains (e.g. A:ILE816, A:ASN832, A:PHE833, A:ARG866, A:ARG870...).
+     [pattern_based_method] Motif assignment is regular-expression pattern matching, not profile alignment. Prefer KLIFS annotation where available.
+   ! [conformation_thresholds_provisional] DFG and alphaC state labels come from distance thresholds that have not yet been benchmarked against KLIFS in this installation. The distances themselves are measurements; the labels are provisional predictions.
+     [klifs_conformation_available] KLIFS curates this structure as DFG-in / alphaC-in. Where KLIFS and the computed assignment differ, prefer KLIFS.
+   ! [klifs_pocket_partially_mapped] 0 of 85 KLIFS pocket positions were mapped onto this chain; unmappable positions were omitted rather than approximated.
+     [ranking_is_not_relevance] Pocket rank reflects each detector's ligandability model. It is not evidence that the top pocket is the biologically relevant site.
+   ! [single_engine_only] Only p2rank was available, so no cross-method consensus could be computed. Agreement between an ML predictor and a geometric detector is the platform's main pocket-level confidence signal.
+     [engines_unavailable] Not run because they are not installed: fpocket. Their results are absent, not approximated.
+   ! [no_klifs_subregions] KLIFS pocket subregions were unavailable, so orthosteric and allosteric assignment rests on nothing and is reported as unassigned.
+     [no_covalent_docking] This platform does not perform covalent docking. Nothing here predicts a covalent binding pose or a labelling rate.
+   ! [warhead_is_substructure_only] A warhead substructure match indicates electrophilic potential. It does not establish that the group is reactive in this molecular context, nor that it will label this target.
+     [burial_is_a_proxy] Burial is a heavy-atom count, not a solvent-accessible surface area. Install FreeSASA for a proper accessibility calculation.
+   ! [reactivity_not_predicted] Accessibility is reported; intrinsic reactivity (thiol pKa, local electrostatics, desolvation) is not computed and must not be inferred from accessibility alone.
+
+Reminder: predictions are not experimental evidence, and docking scores are not binding affinities.
+
+
+exit=0
+## finished: 2026-12-03T20:20:26Z
+
+==============================================================
+## Run (d2): SAME structure, ligand retained during preparation
+## Why: the default preparation mode is protein_with_cofactors, which removes
+## the inhibitor. The covalent stage measures warhead-to-nucleophile distance on
+## the PREPARED structure, so in run (d) above it had no ligand coordinates
+## (covalent.json records ligand_label: null) and correctly reported
+## 'no nucleophile in range' rather than guessing. Rerun keeping the ligand:
+## command: kinasepocket analyse 5TOZ --ligand 7H4 --mode protein_with_selected_ligands --smiles <parent acrylamide>
+## started: 2026-12-03T20:21:26Z
+==============================================================
+
+
+KinasePocket AI - run 20261203T202126761616-4cc4afbb
+input: 5TOZ  (recognised as pdb_id)
+run directory: C:\Users\<user>\AppData\Local\KinasePocketAI\runs\20261203T202126761616-4cc4afbb
+
+Pipeline stages
+  ok   resolve_input: completed: experimental structure from RCSB PDB
+  ok   parse_structure: completed
+  ok   prepare: completed
+  --   annotation: skipped: no UniProt accession available for this input, so curated annotation and domain assignment are unavailable
+  ok   motifs: completed
+  ok   klifs: completed
+  ok   classification: completed
+  ok   kinase_annotation: completed
+  ok   pockets: completed
+  ok   covalent: completed
+
+Structure
+  1 chain(s), 278 residues, 2448 atoms
+  candidate ligands: A:7H41201
+
+Catalytic motifs  [inferred from structural evidence, confidence 100%]
+  scanned: whole sequence (no domain window), 278 residues
+  G-loop GKGNFG at 15-20
+  VAIK   VAVK at 38-41, key residue K41
+  HRD    HRD at 129-131, key residue D131
+  DFG    DFG at 149-151, key residue D149
+  APE    APE at 177-179
+  canonical order: yes, 5/5 canonical
+
+Classification  [inferred from structural evidence, confidence 84%]
+  verdict: kinase_catalytically_competent
+  class:   protein_kinase
+  - Aggregate support: kinase 1.60, against 0.00, catalytic impairment 0.00 (kinase call requires >= 1.00).
+  - Kinase fold established and all three catalytic elements (beta3 lysine, HRD aspartate, DFG aspartate) were matched, so the protein is predicted to be catalytically competent.
+
+Kinase annotation  [computationally predicted]
+  conformation: DFG-intermediate / alphaC-in
+    DFG: D1 = 5.81 A and D2 = 13.18 A match neither the DFG-in nor the DFG-out criterion; the conformation is intermediate or the thresholds do not apply to this family
+    aC:  Lys-Glu ion pair at 2.77 A (<= 4.0): the salt bridge is formed, which is the active-like alphaC-in arrangement
+  beta3 lysine: A:LYS855
+  alphaC glutamate: A:GLU871
+  HRD aspartate: A:ASP949
+  DFG aspartate: A:ASP967
+  gatekeeper: not located
+
+Pockets  [computationally predicted]
+  engines used: kpai-grid, p2rank
+  engines unavailable: fpocket
+  pocket_1: unassigned [single_engine] 57 residues - p2rank #1 (11.39), kpai-grid #1 (543.0)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+  pocket_2: unassigned [single_engine] 16 residues - p2rank #2 (3.46), kpai-grid #2 (45.0)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+  pocket_3: unassigned [single_engine] 5 residues - p2rank #3 (1.19)
+      the pocket does not overlap any mapped KLIFS subregion; it may be a surface cavity, a crystallographic artefact, or a genuine site outside the kinase pocket definition
+
+Covalent analysis  [computationally predicted]
+  warhead_present_no_nucleophile_in_range
+  The ligand carries an electrophilic warhead but no nucleophilic residue lies within 6.0 A of it in this structure.
+
+Caveats
+   ! [no_accession] Without a UniProt accession, domain annotation falls back to motif patterns only. Supply an accession for a defensible classification.
+   ! [missing_residues] 8 residue(s) are absent from the model across 1 chain(s). Pocket shape and interaction analysis near a gap may be wrong; gaps are reported, never filled in.
+   ! [missing_side_chain_atoms] 13 residue(s) have incomplete side chains (e.g. A:ILE816, A:ASN832, A:PHE833, A:ARG866, A:ARG870...).
+     [pattern_based_method] Motif assignment is regular-expression pattern matching, not profile alignment. Prefer KLIFS annotation where available.
+   ! [conformation_thresholds_provisional] DFG and alphaC state labels come from distance thresholds that have not yet been benchmarked against KLIFS in this installation. The distances themselves are measurements; the labels are provisional predictions.
+     [klifs_conformation_available] KLIFS curates this structure as DFG-in / alphaC-in. Where KLIFS and the computed assignment differ, prefer KLIFS.
+   ! [klifs_pocket_partially_mapped] 0 of 85 KLIFS pocket positions were mapped onto this chain; unmappable positions were omitted rather than approximated.
+     [ranking_is_not_relevance] Pocket rank reflects each detector's ligandability model. It is not evidence that the top pocket is the biologically relevant site.
+   ! [single_engine_only] Only p2rank was available, so no cross-method consensus could be computed. Agreement between an ML predictor and a geometric detector is the platform's main pocket-level confidence signal.
+     [engines_unavailable] Not run because they are not installed: fpocket. Their results are absent, not approximated.
+   ! [no_klifs_subregions] KLIFS pocket subregions were unavailable, so orthosteric and allosteric assignment rests on nothing and is reported as unassigned.
+     [no_covalent_docking] This platform does not perform covalent docking. Nothing here predicts a covalent binding pose or a labelling rate.
+   ! [warhead_is_substructure_only] A warhead substructure match indicates electrophilic potential. It does not establish that the group is reactive in this molecular context, nor that it will label this target.
+     [burial_is_a_proxy] Burial is a heavy-atom count, not a solvent-accessible surface area. Install FreeSASA for a proper accessibility calculation.
+   ! [reactivity_not_predicted] Accessibility is reported; intrinsic reactivity (thiol pKa, local electrostatics, desolvation) is not computed and must not be inferred from accessibility alone.
+
+Reminder: predictions are not experimental evidence, and docking scores are not binding affinities.
+
+
+## finished: 2026-12-03T20:21:34Z

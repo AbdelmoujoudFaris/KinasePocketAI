@@ -1,0 +1,80 @@
+{
+ "status": "ok",
+ "version": "0.1.0",
+ "offline_mode": false,
+ "cache_dir": "C:\\Users\\<user>\\AppData\\Local\\KinasePocketAI\\cache",
+ "runs_dir": "C:\\Users\\<user>\\AppData\\Local\\KinasePocketAI\\runs",
+ "engines_available": [
+  "p2rank"
+ ],
+ "environment": {
+  "python": {
+   "python_version": "3.12.7",
+   "python_implementation": "CPython",
+   "executable": "C:\\Users\\<user>\\Desktop\\KinasePocketAI\\.venv\\Scripts\\python.exe",
+   "platform": "Windows-11-10.0.26100-SP0",
+   "system": "Windows",
+   "machine": "AMD64",
+   "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel"
+  },
+  "libraries": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": null,
+   "Bio": "1.88",
+   "rdkit": "2026.09.3",
+   "MDAnalysis": null,
+   "prody": null,
+   "freesasa": null,
+   "prolif": null,
+   "torch": null,
+   "transformers": null,
+   "fastapi": "0.165.1"
+  },
+  "engines": [
+   {
+    "name": "p2rank",
+    "runner": "native",
+    "executable": "C:/Users/<user>/Desktop/KinasePocketAI/tools/p2rank_2.5.1/prank.bat",
+    "available": true,
+    "version": "2.5.1",
+    "licence": "see upstream repository - confirm before redistribution",
+    "citation": "Krivak & Hoksza, J Cheminform 2018; Jakubec et al., NAR 2022"
+   },
+   {
+    "name": "fpocket",
+    "runner": "disabled",
+    "executable": "fpocket",
+    "available": false,
+    "version": null,
+    "licence": "MIT",
+    "citation": "Le Guilloux, Schmidtke & Tuffery, BMC Bioinformatics 2009"
+   },
+   {
+    "name": "vina",
+    "runner": "disabled",
+    "executable": "vina",
+    "available": false,
+    "version": null,
+    "licence": "Apache-2.0",
+    "citation": "Eberhardt, Santos-Martins, Tillack & Forli, JCIM 2021"
+   },
+   {
+    "name": "plip",
+    "runner": "disabled",
+    "executable": "plip",
+    "available": false,
+    "version": null,
+    "licence": "GPL-2.0-only (invoked as a subprocess; not linked)",
+    "citation": "Adasme et al., Nucleic Acids Res 2021; Schake et al., NAR 2025"
+   }
+  ]
+ },
+ "integrity_rules": [
+  "no value is emitted that was not computed",
+  "every scientific value carries provenance",
+  "a prediction is never presented as experimental evidence",
+  "a docking score is never presented as a binding affinity",
+  "insufficient evidence is always a reachable answer"
+ ]
+}
